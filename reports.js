@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // --- AUTHENTICATION & UI ---
     const adminName = localStorage.getItem("adminName");
-    if (!adminName) window.location.href = '/register.html?view=login';
+    if (!adminName) window.location.href = 'register.html?view=login';
     document.getElementById("navName").textContent = adminName;
     document.getElementById("navAvatar").textContent = adminName.substring(0, 2).toUpperCase();
 
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!e.target.closest('.profile-dropdown-container')) document.getElementById("profileDropdown").classList.remove("active");
     });
     document.getElementById("logoutBtn").addEventListener("click", () => {
-        localStorage.removeItem("adminName"); window.location.href = '/register.html?view=login';
+        localStorage.removeItem("adminName"); window.location.href = 'register.html?view=login';
     });
 
     const sidebar = document.getElementById("sidebar");

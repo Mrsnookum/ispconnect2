@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const adminName = localStorage.getItem("adminName");
     if (!adminName) {
-        window.location.href = "/register.html?view=login";
+        window.location.href = "register.html?view=login";
         return;
     }
 
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
         localStorage.removeItem("adminName");
-        window.location.href = "/register.html?view=login";
+        window.location.href = "register.html?view=login";
     });
 
     let currentItems = [];

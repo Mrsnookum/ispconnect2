@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- AUTHENTICATION CHECK ---
     const adminName = localStorage.getItem("adminName");
     if (!adminName) {
-        window.location.href = "/register.html?view=login";
+        window.location.href = "register.html?view=login";
         return;
     }
 
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
             localStorage.removeItem("adminName");
-            window.location.href = "/register.html?view=login";
+            window.location.href = "register.html?view=login";
         });
     }
 
