@@ -20,36 +20,36 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
 
         /* SIDEBAR */
-        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; }
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
         .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; padding: 0 8px; }
-        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
         .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
         .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
-        
+
         .upgrade-card { background: linear-gradient(180deg, #022C22 0%, #064E3B 100%); border-radius: 12px; padding: 20px; color: #fff; margin-top: auto; position: relative; overflow: hidden; }
         .upgrade-card::before { content: ''; position: absolute; top: -20px; left: -20px; right: -20px; height: 80px; background: radial-gradient(circle, rgba(0,179,126,0.3) 0%, transparent 70%); }
-        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; position: relative; z-index: 2;}
-        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; position: relative; z-index: 2;}
-        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;}
+        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; position: relative; z-index: 2; }
+        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; position: relative; z-index: 2; }
+        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
 
         .mobile-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 40; display: none; backdrop-filter: blur(2px); }
         .mobile-overlay.active { display: block; }
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-        
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; }
+
         /* HEADER */
-        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; }
-        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); }
+        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.6); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
         .search-container { display: flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 10px 16px; border-radius: 8px; width: 100%; max-width: 350px; border: 1px solid #E2E8F0; }
         .search-container input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.85rem; color: var(--text-dark); }
-        
+
         .header-profile { display: flex; align-items: center; gap: 24px; }
         .notification { position: relative; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; }
         .notification-dot { position: absolute; top: 0px; right: 2px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%; border: 2px solid var(--bg); }
-        
+
         .profile-dropdown-container { position: relative; display: inline-block; }
         .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
         .profile-btn:hover { background: #E2E8F0; }
@@ -57,7 +57,7 @@
         .profile-info { text-align: left; }
         .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); }
-        
+
         .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 220px; background: var(--card-bg); border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 8px 0; }
         .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s; }
@@ -66,28 +66,35 @@
         .dropdown-item.text-red:hover { background: #FEF2F2; }
         .dropdown-divider { height: 1px; background: #E2E8F0; margin: 4px 0; }
 
-        .dashboard-container { padding: 0 32px 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; }
-        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; }
+        .dashboard-container { padding: 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; min-width: 0; }
 
         /* --- CUSTOMERS SPECIFIC STYLES --- */
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
         .page-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
         .page-header p { color: var(--text-muted); font-size: 0.85rem; }
-        
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 24px; }
+
+        .pppoe-header-actions { display: none; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        /* SEGMENTED MODE SWITCHER */
+        .mode-switcher { display: inline-flex; background: #E2E8F0; padding: 4px; border-radius: 10px; gap: 4px; margin-bottom: 22px; align-self: flex-start; }
+        .mode-btn { padding: 8px 16px; border: none; border-radius: 8px; background: transparent; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s; }
+        .mode-btn.active { background: #fff; color: var(--text-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 24px; }
         .kpi-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
         .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--text-dark); }
 
-        .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; gap: 12px; }
         .filter-tabs { display: flex; gap: 8px; }
-        .filter-btn { padding: 6px 12px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+        .filter-btn { padding: 6px 12px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
         .filter-btn.active { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
-        
+
         table { width: 100%; border-collapse: collapse; min-width: 800px; }
         th { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); padding: 12px 20px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
         td { padding: 14px 20px; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid #F8FAFC; vertical-align: middle; white-space: nowrap; }
-        .table-responsive { overflow-x: auto; width: 100%; }
-        
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+
         .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
         .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
         .status-active { background: var(--primary-light); color: var(--primary); }
@@ -96,38 +103,64 @@
         .status-inactive .dot { background: var(--text-muted); }
         .status-blocked { background: #FEE2E2; color: #EF4444; }
         .status-blocked .dot { background: #EF4444; }
+        .status-warning { background: #FEF3C7; color: #B45309; }
+        .status-warning .dot { background: #F59E0B; }
 
         .code-pill { background: #F1F5F9; padding: 4px 8px; border-radius: 6px; font-family: monospace; font-weight: 600; color: var(--text-dark); font-size: 0.75rem; border: 1px solid #E2E8F0; }
-        
+
         .action-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 4px; transition: all 0.2s; }
         .action-btn:hover { background: #F1F5F9; color: var(--blue); }
+        .action-btn.renew:hover { background: var(--primary-light); color: var(--primary); }
+        .action-btn.delete:hover { background: #FEF2F2; color: #EF4444; }
 
         /* MODAL STYLES */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 100; display: none; backdrop-filter: blur(2px); justify-content: center; align-items: center; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 100; display: none; backdrop-filter: blur(2px); justify-content: center; align-items: center; padding: 14px; }
         .modal-overlay.active { display: flex; animation: fadeIn 0.2s; }
         .modal-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; transform: translateY(20px); transition: transform 0.3s ease; }
         .modal-overlay.active .modal-content { transform: translateY(0); }
-        
+
         .modal-header { padding: 20px 24px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
         .modal-header h2 { font-size: 1.1rem; font-weight: 600; }
         .close-btn { background: transparent; border: none; cursor: pointer; color: var(--text-muted); }
-        
-        .modal-body { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
-        .form-section { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; }
-        .form-section h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
-        
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+        .modal-body { padding: 24px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 20px; }
+        .form-section { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; min-width: 0; }
+        .form-section h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .form-group.full { grid-column: 1 / -1; }
-        .form-group label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
-        .form-group input, .form-group select { padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 0.85rem; outline: none; transition: border 0.2s; }
+        .form-group label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+        .form-group input, .form-group select { width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 0.85rem; outline: none; background: #fff; transition: border 0.2s; }
         .form-group input:focus, .form-group select:focus { border-color: var(--blue); }
         .form-group input[readonly] { background: #F1F5F9; color: var(--text-muted); cursor: not-allowed; }
-        
+
+        /* CUSTOM PPPOE PACKAGE DROPDOWN */
+        .custom-select { position: relative; width: 100%; }
+        .custom-select-trigger { width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 6px; background: #fff; font-size: 0.85rem; color: var(--text-dark); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; transition: border 0.2s, box-shadow 0.2s; }
+        .custom-select-trigger:hover { border-color: #CBD5E1; }
+        .custom-select.open .custom-select-trigger { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,123,255,0.1); }
+        .custom-select-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+        .custom-select-label.placeholder { color: var(--text-muted); }
+        .custom-select-chevron { flex-shrink: 0; color: var(--text-muted); transition: transform 0.2s ease; }
+        .custom-select.open .custom-select-chevron { transform: rotate(180deg); color: var(--blue); }
+
+        .custom-select-menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,0.12); z-index: 200; max-height: 220px; overflow-y: auto; padding: 6px; display: none; }
+        .custom-select.open .custom-select-menu { display: block; }
+        .custom-select-option { width: 100%; padding: 10px 12px; border: none; background: transparent; border-radius: 7px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; transition: background 0.15s; }
+        .custom-select-option:hover { background: #F1F5F9; }
+        .custom-select-option.selected { background: var(--blue-light); }
+        .custom-select-opt-name { font-size: 0.84rem; font-weight: 600; color: var(--text-dark); }
+        .custom-select-opt-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+        .custom-select-opt-price { font-size: 0.8rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+        .custom-select-empty { padding: 14px 12px; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+        .custom-select-empty a { display: inline-block; margin-top: 6px; color: var(--blue); font-weight: 600; text-decoration: none; }
+        .custom-select-empty a:hover { text-decoration: underline; }
+
         .modal-footer { padding: 16px 24px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 12px; background: #F8FAFC; }
         .btn-secondary { background: #fff; border: 1px solid #E2E8F0; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--text-dark); transition: background 0.2s; }
         .btn-secondary:hover { background: #F8FAFC; }
-        .btn-primary { background: var(--blue); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; transition: background 0.2s; }
+        .btn-primary { background: var(--blue); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; transition: background 0.2s; }
         .btn-primary:hover { background: #0056b3; }
 
         /* TOAST NOTIFICATION */
@@ -138,14 +171,32 @@
         .toast.success { border-left: 4px solid var(--primary); }
 
         @media (max-width: 768px) {
-            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; }
+            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; height: 100dvh; }
             .sidebar.open { left: 0; }
-            .header { padding: 16px; }
+            .header { padding: 12px 14px; }
             .mobile-toggle { display: block; }
-            .dashboard-container { padding: 0 16px 16px; }
-            .profile-info { display: none; }
-            .kpi-grid { grid-template-columns: 1fr 1fr; }
-            .search-container { display: none; }
+            .dashboard-container { padding: 14px 12px 32px; }
+            .page-header { margin-bottom: 14px; }
+            .page-header h1 { font-size: 1.3rem; }
+            .profile-info, .header .search-container { display: none; }
+
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+            .kpi-grid > .card { padding: 12px 14px !important; }
+            .kpi-val { font-size: 1.35rem; }
+
+            .toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+            .filter-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+            .filter-tabs::-webkit-scrollbar { display: none; }
+            .filter-tabs .filter-btn { flex-shrink: 0; }
+            .toolbar .search-container { max-width: 100% !important; width: 100%; }
+
+            table { min-width: 640px; }
+            th { padding: 10px 12px; }
+            td { padding: 12px; font-size: 0.8rem; }
+
+            .form-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 16px; gap: 16px; }
+            .toast-container { left: 14px; right: 14px; bottom: 14px; }
         }
     </style>
 </head>
@@ -161,7 +212,6 @@
         <nav class="nav-menu">
             <a href="dashboard.html" class="nav-item"><i data-lucide="home" width="18"></i> Dashboard</a>
             <a href="mikrotik.html" class="nav-item"><i data-lucide="hard-drive" width="18"></i> MikroTik</a>
-            <!-- Customers is Active here -->
             <a href="customers.html" class="nav-item active"><i data-lucide="users" width="18"></i> Customers</a>
             <a href="packages.html" class="nav-item"><i data-lucide="package" width="18"></i> Packages</a>
             <a href="payments.html" class="nav-item"><i data-lucide="file-text" width="18"></i> Payments</a>
@@ -193,13 +243,13 @@
                     <input type="text" placeholder="Search customers, packages...">
                 </div>
             </div>
-            
+
             <div class="header-profile">
                 <div class="notification">
                     <i data-lucide="bell" width="20"></i>
                     <div class="notification-dot"></div>
                 </div>
-                
+
                 <div class="profile-dropdown-container">
                     <button class="profile-btn" id="profileToggleBtn">
                         <div class="avatar" id="navAvatar">--</div>
@@ -209,7 +259,7 @@
                         </div>
                         <i data-lucide="chevron-down" width="16" color="#94A3B8"></i>
                     </button>
-                    
+
                     <div class="profile-dropdown" id="profileDropdown">
                         <button class="dropdown-item"><i data-lucide="user" width="16"></i> My Profile</button>
                         <button class="dropdown-item"><i data-lucide="settings" width="16"></i> Settings</button>
@@ -221,69 +271,136 @@
         </header>
 
         <!-- CUSTOMERS DASHBOARD -->
-        <div class="dashboard-container" style="padding: 32px;">
+        <div class="dashboard-container">
             <div class="page-header">
                 <div>
                     <h1>Customers.</h1>
-                    <p>Manage your user base, MAC bindings, and network access.</p>
+                    <p>Manage your Hotspot users, MAC bindings, and PPPoE home subscribers.</p>
+                </div>
+                <div class="pppoe-header-actions" id="pppoeHeaderActions">
+                    <button class="btn-primary" id="btnAddPppoe">
+                        <i data-lucide="plus" width="16"></i> Add PPPoE User
+                    </button>
                 </div>
             </div>
 
-            <!-- KPIs -->
-            <div class="kpi-grid">
-                <div class="card" style="padding: 16px 20px;">
-                    <div class="kpi-label">Total Customers</div>
-                    <div class="kpi-val" id="kpi-total">0</div>
+            <!-- MODE SWITCHER -->
+            <div class="mode-switcher" id="customerModeSwitcher">
+                <button type="button" class="mode-btn active" data-mode="hotspot">
+                    <i data-lucide="wifi" width="15"></i> Hotspot Users
+                </button>
+                <button type="button" class="mode-btn" data-mode="pppoe">
+                    <i data-lucide="router" width="15"></i> PPPoE Subscribers
+                </button>
+            </div>
+
+            <!-- VIEW 1: HOTSPOT USERS -->
+            <div id="hotspotSection">
+                <div class="kpi-grid">
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Total Customers</div>
+                        <div class="kpi-val" id="kpi-total">0</div>
+                    </div>
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Active Now</div>
+                        <div class="kpi-val" id="kpi-active" style="color: var(--primary);">0</div>
+                    </div>
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Inactive</div>
+                        <div class="kpi-val" id="kpi-inactive">0</div>
+                    </div>
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Blocked</div>
+                        <div class="kpi-val" id="kpi-blocked" style="color: #EF4444;">0</div>
+                    </div>
                 </div>
-                <div class="card" style="padding: 16px 20px;">
-                    <div class="kpi-label">Active Now</div>
-                    <div class="kpi-val" id="kpi-active" style="color: var(--primary);">0</div>
-                </div>
-                <div class="card" style="padding: 16px 20px;">
-                    <div class="kpi-label">Inactive</div>
-                    <div class="kpi-val" id="kpi-inactive">0</div>
-                </div>
-                <div class="card" style="padding: 16px 20px;">
-                    <div class="kpi-label">Blocked</div>
-                    <div class="kpi-val" id="kpi-blocked" style="color: #EF4444;">0</div>
+
+                <div class="card" style="padding: 0;">
+                    <div class="toolbar">
+                        <div class="filter-tabs" id="hotspotFilterTabs">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="blocked">Blocked</button>
+                        </div>
+                        <div class="search-container" style="max-width: 250px; padding: 8px 12px; display: flex;">
+                            <i data-lucide="search" width="14" color="#94A3B8"></i>
+                            <input type="text" id="searchCustomers" placeholder="Filter by phone or name..." style="font-size: 0.75rem;">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table style="margin-bottom: 12px;">
+                            <thead>
+                                <tr>
+                                    <th>Joined</th>
+                                    <th>Phone Number</th>
+                                    <th>Name</th>
+                                    <th>MAC Address</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-tbody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <!-- MAIN TABLE CARD -->
-            <div class="card" style="padding: 0;">
-                <div class="toolbar">
-                    <div class="filter-tabs">
-                        <button class="filter-btn active" data-filter="all">All</button>
-                        <button class="filter-btn" data-filter="active">Active</button>
-                        <button class="filter-btn" data-filter="blocked">Blocked</button>
+            <!-- VIEW 2: PPPOE SUBSCRIBERS -->
+            <div id="pppoeSection" style="display: none;">
+                <div class="kpi-grid">
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Total PPPoE</div>
+                        <div class="kpi-val" id="pppoe-kpi-total">0</div>
                     </div>
-                    <div class="search-container" style="max-width: 250px; padding: 8px 12px; display: flex;">
-                        <i data-lucide="search" width="14" color="#94A3B8"></i>
-                        <input type="text" id="searchCustomers" placeholder="Filter by phone or name..." style="font-size: 0.75rem;">
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Online Now</div>
+                        <div class="kpi-val" id="pppoe-kpi-online" style="color: var(--primary);">0</div>
+                    </div>
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Expiring (3d)</div>
+                        <div class="kpi-val" id="pppoe-kpi-expiring" style="color: #F59E0B;">0</div>
+                    </div>
+                    <div class="card" style="padding: 16px 20px;">
+                        <div class="kpi-label">Expired / Off</div>
+                        <div class="kpi-val" id="pppoe-kpi-expired" style="color: #EF4444;">0</div>
                     </div>
                 </div>
-                <div class="table-responsive">
-                    <table style="margin-bottom: 12px;">
-                        <thead>
-                            <tr>
-                                <th>Joined</th>
-                                <th>Phone Number</th>
-                                <th>Name</th>
-                                <th>MAC Address</th>
-                                <th>Status</th>
-                                <th style="text-align: right;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="customers-tbody">
-                            <!-- JS Injects Here -->
-                        </tbody>
-                    </table>
+
+                <div class="card" style="padding: 0;">
+                    <div class="toolbar">
+                        <div class="filter-tabs" id="pppoeFilterTabs">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="online">Online</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="expired">Expired</button>
+                            <button class="filter-btn" data-filter="suspended">Suspended</button>
+                        </div>
+                        <div class="search-container" style="max-width: 260px; padding: 8px 12px; display: flex;">
+                            <i data-lucide="search" width="14" color="#94A3B8"></i>
+                            <input type="text" id="searchPppoe" placeholder="Filter by username, name, phone..." style="font-size: 0.75rem;">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table style="margin-bottom: 12px;">
+                            <thead>
+                                <tr>
+                                    <th>PPPoE Account</th>
+                                    <th>Customer & Location</th>
+                                    <th>Plan & Speed</th>
+                                    <th>Expires On</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pppoe-tbody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- CUSTOMER 360 MODAL -->
+    <!-- CUSTOMER 360 MODAL (HOTSPOT) -->
     <div class="modal-overlay" id="customerModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -293,7 +410,7 @@
             <div class="modal-body">
                 <form id="customerForm">
                     <input type="hidden" id="custId">
-                    
+
                     <div class="form-section">
                         <h3><i data-lucide="user" width="16" color="var(--blue)"></i> Identity</h3>
                         <div class="form-grid">
@@ -346,6 +463,81 @@
         </div>
     </div>
 
+    <!-- ADD / EDIT PPPOE SUBSCRIBER MODAL -->
+    <div class="modal-overlay" id="pppoeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="pppoeModalTitle">Add PPPoE Subscriber</h2>
+                <button class="close-btn" id="closePppoeModalBtn"><i data-lucide="x" width="20"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="pppoeForm">
+                    <input type="hidden" id="pppoeId">
+
+                    <div class="form-section">
+                        <h3><i data-lucide="user" width="16" color="var(--blue)"></i> Subscriber Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>FULL NAME *</label>
+                                <input type="text" id="pppoeName" placeholder="e.g. John Kamau" required>
+                            </div>
+                            <div class="form-group">
+                                <label>PHONE NUMBER</label>
+                                <input type="text" id="pppoePhone" placeholder="e.g. 0712345678">
+                            </div>
+                            <div class="form-group full">
+                                <label>HOUSE / LOCATION</label>
+                                <input type="text" id="pppoeLocation" placeholder="e.g. Milimani Estate, House B4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i data-lucide="key-round" width="16" color="var(--purple)"></i> PPPoE Router Credentials</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>PPPOE USERNAME *</label>
+                                <input type="text" id="pppoeUsername" placeholder="e.g. john_b4" required>
+                            </div>
+                            <div class="form-group">
+                                <label>PPPOE PASSWORD *</label>
+                                <input type="text" id="pppoePassword" placeholder="e.g. pass1234" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>PPPOE PACKAGE *</label>
+                                <input type="hidden" id="pppoePackage">
+                                <div class="custom-select" id="pppoePackageDropdown">
+                                    <button type="button" class="custom-select-trigger" id="pppoePackageTrigger">
+                                        <span class="custom-select-label placeholder" id="pppoePackageLabel">Select PPPoE package...</span>
+                                        <i data-lucide="chevron-down" width="16" class="custom-select-chevron"></i>
+                                    </button>
+                                    <div class="custom-select-menu" id="pppoePackageMenu">
+                                        <div class="custom-select-empty">Loading PPPoE packages...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group full">
+                                <label>STATIC IP (OPTIONAL)</label>
+                                <input type="text" id="pppoeStaticIp" placeholder="Auto from pppoe-pool">
+                            </div>
+                            <div class="form-group full" id="pppoeStatusWrap" style="display: none;">
+                                <label>ACCOUNT STATUS</label>
+                                <select id="pppoeStatus">
+                                    <option value="active">Active (Internet Allowed)</option>
+                                    <option value="suspended">Suspended (Disconnect)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelPppoeModalBtn">Cancel</button>
+                <button class="btn-primary" id="savePppoeBtn" onclick="document.getElementById('pppoeForm').requestSubmit()">Create & Sync</button>
+            </div>
+        </div>
+    </div>
+
     <!-- CUSTOM CONFIRMATION MODAL -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-content" style="max-width: 400px; text-align: center; padding: 32px 24px;">
@@ -367,5 +559,6 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script src="customers.js"></script>
+    <script src="license-badge.js"></script>
 </body>
 </html>

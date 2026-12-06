@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MikroTik | ISPConnect</title>
+    <title>MikroTik | Enterprise Billing</title>
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="favicon.jpg">
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="favicon.jpg">
+    <link rel="apple-touch-icon" href="favicon.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -20,36 +23,30 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
 
         /* SIDEBAR */
-        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; }
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
         .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; padding: 0 8px; }
-        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
         .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
         .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
-        
-        .upgrade-card { background: linear-gradient(180deg, #022C22 0%, #064E3B 100%); border-radius: 12px; padding: 20px; color: #fff; margin-top: auto; position: relative; overflow: hidden; }
-        .upgrade-card::before { content: ''; position: absolute; top: -20px; left: -20px; right: -20px; height: 80px; background: radial-gradient(circle, rgba(0,179,126,0.3) 0%, transparent 70%); }
-        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; position: relative; z-index: 2;}
-        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; position: relative; z-index: 2;}
-        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;}
 
         .mobile-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 40; display: none; backdrop-filter: blur(2px); }
         .mobile-overlay.active { display: block; }
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-        
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; }
+
         /* HEADER */
-        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; }
-        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); }
+        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.6); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
         .search-container { display: flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 10px 16px; border-radius: 8px; width: 100%; max-width: 350px; border: 1px solid #E2E8F0; }
         .search-container input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.85rem; color: var(--text-dark); }
-        
-        .header-profile { display: flex; align-items: center; gap: 24px; }
+
+        .header-profile { display: flex; align-items: center; gap: 20px; }
         .notification { position: relative; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; }
         .notification-dot { position: absolute; top: 0px; right: 2px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%; border: 2px solid var(--bg); }
-        
+
         .profile-dropdown-container { position: relative; display: inline-block; }
         .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
         .profile-btn:hover { background: #E2E8F0; }
@@ -57,7 +54,7 @@
         .profile-info { text-align: left; }
         .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); }
-        
+
         .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 220px; background: var(--card-bg); border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 8px 0; }
         .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s; }
@@ -66,33 +63,45 @@
         .dropdown-item.text-red:hover { background: #FEF2F2; }
         .dropdown-divider { height: 1px; background: #E2E8F0; margin: 4px 0; }
 
-        .dashboard-container { padding: 0 32px 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; }
-        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; }
+        /* DASHBOARD CONTAINER */
+        .dashboard-container { padding: 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; min-width: 0; }
 
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; }
         .page-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
         .page-header p { color: var(--text-muted); font-size: 0.85rem; }
-        
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 24px; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 24px; }
         .kpi-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
         .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--text-dark); }
-        
-        /* NEW: Hover effects for clickable metric cards */
+
         .metric-card { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .metric-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
         .metric-card:active { transform: translateY(0); }
 
-        .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; gap: 12px; }
         .filter-tabs { display: flex; gap: 8px; }
-        .filter-btn { padding: 6px 16px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+        .filter-btn { padding: 6px 16px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
         .filter-btn:hover { background: #F1F5F9; }
         .filter-btn.active { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
-        .filter-btn[data-filter="onboarding"].active { background: #F59E0B; color: #fff; border-color: #F59E0B; }
-        
-        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        .filter-btn[data-filter="Onboarding"].active { background: #F59E0B; color: #fff; border-color: #F59E0B; }
+
+        table { width: 100%; border-collapse: collapse; min-width: 820px; }
         th { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); padding: 12px 20px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
         td { padding: 14px 20px; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid #F8FAFC; vertical-align: middle; white-space: nowrap; }
-        .table-responsive { overflow-x: auto; width: 100%; }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+
+        /* LIVE ROUTER HEALTH BARS */
+        .health-cell { display: flex; flex-direction: column; gap: 5px; min-width: 145px; }
+        .health-bar-row { display: flex; align-items: center; gap: 7px; font-size: 0.72rem; font-weight: 600; color: var(--text-dark); }
+        .health-bar-row span.h-lbl { width: 28px; color: var(--text-muted); font-size: 0.68rem; }
+        .health-track { flex: 1; height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; min-width: 60px; }
+        .health-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+        .health-good { background: var(--primary); }
+        .health-warn { background: #F59E0B; }
+        .health-crit { background: #EF4444; }
+        .health-pct { width: 32px; text-align: right; font-family: monospace; font-size: 0.72rem; }
+        .health-meta { font-size: 0.7rem; color: var(--text-muted); }
 
         .btn-secondary { background: #fff; border: 1px solid #E2E8F0; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--text-dark); transition: background 0.2s; }
         .btn-secondary:hover { background: #F8FAFC; }
@@ -106,7 +115,7 @@
         .toast.error { border-left: 4px solid #EF4444; }
         .toast.success { border-left: 4px solid var(--primary); }
 
-        /* --- BIGGER & CENTERED WIZARD STYLES --- */
+        /* WIZARD STYLES */
         .form-section { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 24px; margin-bottom: 24px; }
         .form-section h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; justify-content: inherit; }
         .form-group { display: flex; flex-direction: column; gap: 8px; }
@@ -130,62 +139,101 @@
         .spinner { width: 20px; height: 20px; border: 3px solid #CBD5E1; border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* --- RESPONSIVE ADJUSTMENTS --- */
+        /* MANAGE ROUTER MODAL */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px); z-index: 9990; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-backdrop.active { display: flex; }
+        .manage-modal { background: var(--card-bg); border-radius: 16px; max-width: 520px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden; animation: modalIn 0.2s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .manage-header { padding: 18px 22px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+        .manage-header h2 { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .manage-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 6px; }
+        .manage-close:hover { background: #F1F5F9; color: var(--text-dark); }
+        .manage-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; max-height: 80vh; overflow-y: auto; }
+
+        .diag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .diag-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; }
+        .diag-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+        .diag-val { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); font-family: monospace; }
+
+        .winbox-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+        .winbox-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 99px; transition: 0.25s; }
+        .slider::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+        .switch input:checked + .slider { background: var(--primary); }
+        .switch input:checked + .slider::before { transform: translateX(20px); }
+
+        .winbox-addr-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #0F172A; color: #10B981; padding: 10px 12px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; }
+        .manage-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .manage-input { width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.85rem; outline: none; }
+        .manage-input:focus { border-color: var(--blue); }
+        .danger-zone { border-top: 1px solid #FEE2E2; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .btn-danger-outline { background: #FEF2F2; color: #EF4444; border: 1px solid #FECACA; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-danger-outline:hover { background: #EF4444; color: #fff; }
+
         @media (max-width: 768px) {
-            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; }
+            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; height: 100dvh; }
             .sidebar.open { left: 0; }
-            .header { padding: 16px; }
+            .header { padding: 12px 14px; }
             .mobile-toggle { display: block; }
-            .dashboard-container { padding: 0 16px 16px; }
-            .profile-info, .search-container { display: none; }
-            .kpi-grid { grid-template-columns: 1fr 1fr; }
-            .page-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .dashboard-container { padding: 14px 12px 32px; }
+            .profile-info, .header .search-container { display: none; }
+            .page-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+            .page-header h1 { font-size: 1.3rem; }
             .page-header button { width: 100%; justify-content: center; }
-            
+
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+            .kpi-grid .metric-card { padding: 12px 14px !important; }
+            .kpi-val { font-size: 1.35rem; }
+
+            .toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+            .filter-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+            .filter-tabs::-webkit-scrollbar { display: none; }
+            .filter-tabs .filter-btn { padding: 6px 12px; flex-shrink: 0; }
+            .toolbar .search-container { max-width: 100% !important; width: 100%; }
+
+            table { min-width: 680px; }
+            th { padding: 10px 12px; }
+            td { padding: 12px; font-size: 0.8rem; }
+
             .stepper-container { flex-direction: row; gap: 8px; margin: 16px auto 24px; }
             .step-circle { width: 28px; height: 28px; font-size: 0.8rem; }
             .step span { font-size: 0.75rem; text-align: center; }
             .stepper-line { display: none; }
-            
+
             .terminal-container { flex-direction: column; align-items: stretch; padding: 16px; }
             .btn-copy { align-self: flex-end; margin-top: 8px; width: auto; }
-            .card { padding: 24px 16px !important; }
+            #onboarding-wizard-view .card { padding: 20px 14px !important; }
+            .manage-form-grid { grid-template-columns: 1fr; }
+            .toast-container { left: 14px; right: 14px; bottom: 14px; }
         }
     </style>
 </head>
 <body>
-    <!-- MOBILE OVERLAY -->
     <div class="mobile-overlay" id="mobileOverlay"></div>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
         <div class="logo">
-            <i data-lucide="wifi" stroke-width="3"></i> ISPConnect
+            <i data-lucide="wifi" stroke-width="3"></i> <span id="sidebar-logo-text">ISPConnect</span>
         </div>
         <nav class="nav-menu">
             <a href="dashboard.html" class="nav-item"><i data-lucide="home" width="18"></i> Dashboard</a>
             <a href="mikrotik.html" class="nav-item active"><i data-lucide="hard-drive" width="18"></i> MikroTik</a>
             <a href="customers.html" class="nav-item"><i data-lucide="users" width="18"></i> Customers</a>
             <a href="packages.html" class="nav-item"><i data-lucide="package" width="18"></i> Packages</a>
+            <a href="voucher.html" class="nav-item"><i data-lucide="ticket" width="18"></i> Vouchers</a>
             <a href="payments.html" class="nav-item"><i data-lucide="file-text" width="18"></i> Payments</a>
             <a href="subscriptions.html" class="nav-item"><i data-lucide="refresh-cw" width="18"></i> Subscriptions</a>
             <a href="sessions.html" class="nav-item"><i data-lucide="monitor-play" width="18"></i> Sessions</a>
             <a href="reports.html" class="nav-item"><i data-lucide="bar-chart-2" width="18"></i> Reports</a>
             <a href="sms.html" class="nav-item"><i data-lucide="message-square" width="18"></i> SMS</a>
+            <a href="license.html" class="nav-item"><i data-lucide="shield-check" width="18"></i> License &amp; Billing</a>
             <a href="settings.html" class="nav-item"><i data-lucide="settings" width="18"></i> Settings</a>
         </nav>
-
-        <div class="upgrade-card">
-            <i data-lucide="wifi" style="color: var(--primary); margin-bottom: 4px;"></i>
-            <h4>Fast. Reliable.<br>Connected.</h4>
-            <p>Powering your internet business with smart billing solutions.</p>
-            <button class="btn-upgrade">Upgrade Plan <i data-lucide="arrow-right" width="14"></i></button>
-        </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
-        <!-- HEADER -->
         <header class="header">
             <div style="display: flex; align-items: center; gap: 16px;">
                 <button class="mobile-toggle" id="mobileToggle">
@@ -196,26 +244,26 @@
                     <input type="text" placeholder="Search routers, identity...">
                 </div>
             </div>
-            
+
             <div class="header-profile">
                 <div class="notification">
                     <i data-lucide="bell" width="20"></i>
                     <div class="notification-dot"></div>
                 </div>
-                
+
                 <div class="profile-dropdown-container">
                     <button class="profile-btn" id="profileToggleBtn">
-                        <div class="avatar" id="navAvatar">SN</div>
+                        <div class="avatar" id="navAvatar">--</div>
                         <div class="profile-info">
-                            <div class="profile-name" id="navName">snookum</div>
-                            <div class="profile-role">Administrator</div>
+                            <div class="profile-name" id="navName">Loading...</div>
+                            <div class="profile-role" id="navCompany">Administrator</div>
                         </div>
                         <i data-lucide="chevron-down" width="16" color="#94A3B8"></i>
                     </button>
-                    
+
                     <div class="profile-dropdown" id="profileDropdown">
                         <button class="dropdown-item"><i data-lucide="user" width="16"></i> My Profile</button>
-                        <button class="dropdown-item"><i data-lucide="settings" width="16"></i> Settings</button>
+                        <button class="dropdown-item" onclick="window.location.href='settings.html'"><i data-lucide="settings" width="16"></i> Settings</button>
                         <div class="dropdown-divider"></div>
                         <button class="dropdown-item text-red" id="logoutBtn"><i data-lucide="log-out" width="16"></i> Sign Out</button>
                     </div>
@@ -223,16 +271,15 @@
             </div>
         </header>
 
-        <!-- DASHBOARD CONTAINER -->
-        <div class="dashboard-container" style="padding: 32px;">
-            
+        <div class="dashboard-container">
+
             <!-- VIEW 1: ROUTERS DASHBOARD -->
             <div id="routers-dashboard-view">
-                
+
                 <div class="page-header">
                     <div>
                         <h1>Routers.</h1>
-                        <p>Manage your MikroTik routers, configurations, and network access.</p>
+                        <p>Manage your MikroTik routers, live health, and network access.</p>
                     </div>
                     <button class="btn-primary" id="btn-link-mikrotik">
                         <i data-lucide="plus" width="16"></i> Link a MikroTik
@@ -281,13 +328,14 @@
                                     <th>Router Name</th>
                                     <th>Identity</th>
                                     <th>IP Address</th>
+                                    <th>Health (CPU / RAM)</th>
                                     <th>Status</th>
                                     <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="routers-tbody">
                                 <tr>
-                                    <td colspan="6" style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
+                                    <td colspan="7" style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
                                         <i data-lucide="hard-drive" width="40" style="margin-bottom: 12px; opacity: 0.5;"></i>
                                         <p id="table-empty-text" style="margin: 0; font-size: 0.9rem;">No routers found. Click "Link a MikroTik" to get started.</p>
                                     </td>
@@ -300,7 +348,7 @@
 
             <!-- VIEW 2: ONBOARDING WIZARD -->
             <div id="onboarding-wizard-view" style="display: none;">
-                
+
                 <div class="page-header">
                     <div>
                         <h1>Add MikroTik Device.</h1>
@@ -311,9 +359,8 @@
                     </button>
                 </div>
 
-                <!-- BIGGER CENTERED CARD -->
                 <div class="card" style="padding: 40px; max-width: 900px; margin: 0 auto; width: 100%;">
-                    
+
                     <!-- Stepper -->
                     <div class="stepper-container">
                         <div class="stepper-line"></div>
@@ -336,7 +383,7 @@
                         <div class="form-section" style="max-width: 600px; margin: 0 auto 32px; text-align: center;">
                             <h3 style="justify-content: center;"><i data-lucide="rotate-ccw" width="18" color="var(--blue)"></i> Factory Reset</h3>
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Open New Terminal in WinBox and run this command to clear all conflicting configurations.</p>
-                            
+
                             <div class="terminal-container">
                                 <code id="cmd-step-1">/system reset-configuration no-defaults=yes skip-backup=yes</code>
                                 <button class="btn-copy" id="btn-copy-step1" data-command="/system reset-configuration no-defaults=yes skip-backup=yes" title="Copy to clipboard">
@@ -355,7 +402,7 @@
                         <div class="form-section" style="max-width: 600px; margin: 0 auto 32px; text-align: center;">
                             <h3 style="justify-content: center;"><i data-lucide="globe" width="18" color="var(--purple)"></i> Enable Internet</h3>
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Run this command so the router can fetch its provisioning configuration from the cloud.</p>
-                            
+
                             <div class="terminal-container">
                                 <code id="cmd-step-2">/ip dhcp-client add interface=ether1 disabled=no</code>
                                 <button class="btn-copy" id="btn-copy-step2" data-command="/ip dhcp-client add interface=ether1 disabled=no" title="Copy to clipboard">
@@ -371,12 +418,11 @@
 
                     <!-- STEP 3: PROVISIONING -->
                     <div id="wizard-step-3" style="display: none;">
-                        
-                        <!-- Form Section -->
+
                         <div id="wizard-step-3-form">
                             <div class="form-section" style="max-width: 500px; margin: 0 auto 32px; text-align: left;">
                                 <h3 style="justify-content: center; margin-bottom: 24px;"><i data-lucide="settings" width="16" color="var(--blue)"></i> Router Identity</h3>
-                                
+
                                 <div style="display: flex; flex-direction: column; gap: 16px;">
                                     <div class="form-group">
                                         <label style="text-align: center;">NAME THIS ROUTER *</label>
@@ -392,19 +438,18 @@
                             </div>
                         </div>
 
-                        <!-- Terminal Deployment (Hidden until Generate is clicked) -->
                         <div id="wizard-step-3-terminal" style="display: none;">
                             <div class="form-section" style="max-width: 700px; margin: 0 auto 32px; text-align: center;">
                                 <h3 style="justify-content: center;"><i data-lucide="terminal" width="18" color="var(--primary)"></i> Final Provisioning Command</h3>
                                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Paste this command into WinBox. It will download the secure configuration and link to your dashboard.</p>
-                                
+
                                 <div class="terminal-container">
                                     <code id="provisioning-command-text">Generating secure command...</code>
                                     <button class="btn-copy" id="btn-copy-command" title="Copy to clipboard">
                                         <i data-lucide="copy" width="20"></i>
                                     </button>
                                 </div>
-                                
+
                                 <div class="polling-status">
                                     <div class="spinner"></div>
                                     <span id="polling-text">Waiting for router to connect...</span>
@@ -419,9 +464,117 @@
         </div>
     </main>
 
-    <!-- TOAST NOTIFICATIONS -->
-    <div class="toast-container" id="toastContainer"></div>
+    <!-- MANAGE ROUTER MODAL -->
+    <div class="modal-backdrop" id="manageModal">
+        <div class="manage-modal">
+            <div class="manage-header">
+                <h2><i data-lucide="hard-drive" width="18" color="var(--blue)"></i> <span id="manageModalTitle">Manage Router</span></h2>
+                <button class="manage-close" id="btnCloseManage"><i data-lucide="x" width="20"></i></button>
+            </div>
+            <div class="manage-body">
+                <!-- Diagnostics -->
+                <div class="diag-grid">
+                    <div class="diag-box"><div class="diag-label">Status</div><div class="diag-val" id="m-status">--</div></div>
+                    <div class="diag-box"><div class="diag-label">Last Seen</div><div class="diag-val" id="m-lastseen">--</div></div>
+                    <div class="diag-box"><div class="diag-label">WireGuard IP</div><div class="diag-val" id="m-wgip">--</div></div>
+                    <div class="diag-box"><div class="diag-label">WAN IP</div><div class="diag-val" id="m-wanip">--</div></div>
+                </div>
 
+                <!-- Live Health Telemetry -->
+                <div class="winbox-card">
+                    <div class="winbox-top">
+                        <div>
+                            <div style="font-size:0.88rem;font-weight:700;">Live Router Health</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);" id="m-health-meta">Model: -- &bull; Uptime: --</div>
+                        </div>
+                        <button type="button" class="btn-secondary" id="btnGenerateHealthScript" style="padding:7px 12px;font-size:0.75rem;white-space:nowrap;">Enable Telemetry</button>
+                    </div>
+                    <div id="m-health-bars" style="display:flex;flex-direction:column;gap:8px;">
+                        <div class="health-bar-row">
+                            <span class="h-lbl">CPU</span>
+                            <div class="health-track"><div class="health-fill health-good" id="m-cpu-bar" style="width:0%;"></div></div>
+                            <span class="health-pct" id="m-cpu-val">--</span>
+                        </div>
+                        <div class="health-bar-row">
+                            <span class="h-lbl">RAM</span>
+                            <div class="health-track"><div class="health-fill health-good" id="m-mem-bar" style="width:0%;"></div></div>
+                            <span class="health-pct" id="m-mem-val">--</span>
+                        </div>
+                    </div>
+                    <div class="winbox-addr-row" id="healthScriptBox" style="display:none;align-items:flex-start;">
+                        <span id="healthScriptText" style="word-break:break-all;font-size:0.73rem;line-height:1.45;"></span>
+                        <button type="button" class="btn-copy" id="btnCopyHealthScript" style="padding:6px;" title="Copy Health Script">
+                            <i data-lucide="copy" width="15"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remote WinBox -->
+                <div class="winbox-card">
+                    <div class="winbox-top">
+                        <div>
+                            <div style="font-size:0.88rem;font-weight:700;">Remote WinBox Access</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);">Tunnel straight to port 8291 over WireGuard (auto-closes after 2 hrs).</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="toggleRemoteWinbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="winbox-addr-row" id="winboxAddrBox" style="display:none;">
+                        <span id="winboxAddrText">--</span>
+                        <button type="button" class="btn-copy" id="btnCopyWinbox" style="padding:6px;" title="Copy WinBox Address">
+                            <i data-lucide="copy" width="15"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PPPoE Server Setup -->
+                <div class="winbox-card">
+                    <div>
+                        <div style="font-size:0.88rem;font-weight:700;">Enable PPPoE Server (Home / Fiber)</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">Generate a WinBox command to link PPPoE dial-ins to FreeRADIUS on this router.</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <input type="text" id="m-pppoe-iface" class="manage-input" value="ispconnect-bridge" placeholder="Interface (e.g. ispconnect-bridge or ether3)" style="flex:1;">
+                        <button type="button" class="btn-secondary" id="btnGeneratePppoeScript" style="white-space:nowrap;padding:10px 14px;">Get Script</button>
+                    </div>
+                    <div class="winbox-addr-row" id="pppoeScriptBox" style="display:none;align-items:flex-start;">
+                        <span id="pppoeScriptText" style="word-break:break-all;font-size:0.75rem;line-height:1.45;"></span>
+                        <button type="button" class="btn-copy" id="btnCopyPppoeScript" style="padding:6px;" title="Copy PPPoE Script">
+                            <i data-lucide="copy" width="15"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rename & Location -->
+                <form id="formManageRouter" style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="manage-form-grid">
+                        <div>
+                            <label style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Router Name</label>
+                            <input type="text" id="m-input-name" class="manage-input" required>
+                        </div>
+                        <div>
+                            <label style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Site / Location</label>
+                            <input type="text" id="m-input-location" class="manage-input" placeholder="e.g. Kisii Town">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btnSaveRouter" style="width:100%;padding:10px;">Save Changes</button>
+                </form>
+
+                <!-- Delete / Unlink -->
+                <div class="danger-zone">
+                    <div style="font-size:0.76rem;color:var(--text-muted);">Remove this router from your dashboard.</div>
+                    <button type="button" class="btn-danger-outline" id="btnDeleteRouter">
+                        <i data-lucide="trash-2" width="14"></i> Unlink Router
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
     <script src="mikrotik.js"></script>
+    <script src="license-badge.js"></script>
 </body>
 </html>

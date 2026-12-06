@@ -10,101 +10,192 @@
         :root {
             --primary: #00B37E; --primary-light: #E6F7F2;
             --blue: #007BFF; --blue-light: #E6F2FF;
-            --purple: #8B5CF6; --purple-light: #F3E8FF;
             --text-dark: #1E293B; --text-muted: #64748B;
-            --bg: #F8FAFC; --card-bg: #FFFFFF;
+            --bg: #F8FAFC; --card-bg: #FFFFFF; --border: #E2E8F0;
             --sidebar-width: 260px;
-            --shadow-sm: 0 1px 2px rgba(0,0,0,0.02);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-sm: 0 1px 3px rgba(15,23,42,0.04);
+            --shadow-md: 0 4px 12px rgba(15,23,42,0.06);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
 
         /* SIDEBAR & HEADER */
-        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; }
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
         .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; padding: 0 8px; }
-        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
         .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
         .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
-        
+
         .upgrade-card { background: linear-gradient(180deg, #022C22 0%, #064E3B 100%); border-radius: 12px; padding: 20px; color: #fff; margin-top: auto; position: relative; overflow: hidden; }
         .upgrade-card::before { content: ''; position: absolute; top: -20px; left: -20px; right: -20px; height: 80px; background: radial-gradient(circle, rgba(0,179,126,0.3) 0%, transparent 70%); }
-        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; position: relative; z-index: 2;}
-        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; position: relative; z-index: 2;}
-        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;}
+        .upgrade-card h4, .upgrade-card p, .btn-upgrade { position: relative; z-index: 2; }
+        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; }
+        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; }
+        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; }
 
         .mobile-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 40; display: none; backdrop-filter: blur(2px); }
         .mobile-overlay.active { display: block; }
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-        
-        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; }
-        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); }
-        .header-profile { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; position: relative; -webkit-overflow-scrolling: touch; }
+
+        .header { background: var(--bg); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.6); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
+        .header-profile { display: flex; align-items: center; gap: 16px; margin-left: auto; }
         .profile-dropdown-container { position: relative; display: inline-block; }
-        .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
+        .profile-btn { display: flex; align-items: center; gap: 10px; background: transparent; border: none; cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: background 0.2s; }
         .profile-btn:hover { background: #E2E8F0; }
-        .avatar { width: 36px; height: 36px; background: var(--blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; flex-shrink: 0; }
+        .avatar { width: 34px; height: 34px; background: var(--blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; flex-shrink: 0; }
         .profile-info { text-align: left; }
         .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); }
-        
-        .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 220px; background: var(--card-bg); border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 8px 0; }
+
+        .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 200px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 6px 0; }
         .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
-        .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s; }
+        .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; }
         .dropdown-item:hover { background: #F8FAFC; }
         .dropdown-item.text-red { color: #EF4444; }
         .dropdown-item.text-red:hover { background: #FEF2F2; }
 
-        /* SETTINGS UI */
-        .dashboard-container { padding: 0 32px 32px; display: flex; flex-direction: column; max-width: 1000px; margin: 0 auto; width: 100%; gap: 24px; }
+        /* CONTAINER */
+        .dashboard-container { padding: 24px 28px 48px; display: flex; flex-direction: column; max-width: 1100px; margin: 0 auto; width: 100%; gap: 20px; }
+        .page-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
         .page-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
         .page-header p { color: var(--text-muted); font-size: 0.85rem; }
 
-        .settings-layout { display: flex; gap: 32px; align-items: flex-start; }
-        
-        .tabs-sidebar { display: flex; flex-direction: column; gap: 8px; width: 220px; flex-shrink: 0; }
-        .tab-btn { background: transparent; border: none; text-align: left; padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
-        .tab-btn:hover { background: #E2E8F0; color: var(--text-dark); }
-        .tab-btn.active { background: var(--card-bg); color: var(--blue); box-shadow: var(--shadow-sm); border: 1px solid #E2E8F0; }
+        /* SETTINGS LAYOUT */
+        .settings-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; }
 
-        .tab-content-container { flex: 1; background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); padding: 32px; }
-        .tab-pane { display: none; animation: fadeIn 0.3s ease; }
+        .tabs-sidebar { display: flex; flex-direction: column; gap: 8px; }
+        .tab-btn { background: var(--card-bg); border: 1px solid var(--border); text-align: left; padding: 12px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-sm); }
+        .tab-btn:hover { border-color: #CBD5E1; color: var(--text-dark); }
+        .tab-btn.active { background: var(--blue-light); color: var(--blue); border-color: rgba(0,123,255,0.3); }
+
+        .tab-content-container { width: 100%; min-width: 0; background: var(--card-bg); border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); padding: 24px; }
+        .tab-pane { display: none; animation: fadeIn 0.2s ease; }
         .tab-pane.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        .tab-pane h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
-        
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .pane-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .pane-header h2 { font-size: 1.08rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .pane-header p { font-size: 0.8rem; color: var(--text-muted); }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .form-group.full { grid-column: 1 / -1; }
-        .form-group label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-        .form-group input { padding: 10px 14px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.85rem; outline: none; transition: border 0.2s; }
+        .form-group label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .form-group input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.88rem; outline: none; transition: border 0.2s; color: var(--text-dark); background: var(--card-bg); }
         .form-group input:focus { border-color: var(--blue); }
-        .form-group input[type="color"] { padding: 4px; height: 42px; cursor: pointer; }
-        .form-group input[readonly] { background: #F8FAFC; color: var(--text-muted); cursor: not-allowed; font-family: monospace; font-size: 0.75rem;}
-        
-        .btn-primary { background: var(--blue); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
-        .btn-primary:hover { background: #0056b3; }
-        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+        .form-group input[readonly] { background: #F8FAFC; color: var(--text-muted); font-family: monospace; font-size: 0.78rem; }
 
-        .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; }
-        .toast { background: #1E293B; color: #fff; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 500; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; }
+        /* COLOR PICKER ROW */
+        .color-picker-wrap { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; background: var(--card-bg); }
+        .color-picker-wrap input[type="color"] { width: 34px; height: 30px; padding: 0; border: none; background: transparent; cursor: pointer; flex-shrink: 0; }
+        .color-hex { font-family: monospace; font-size: 0.84rem; font-weight: 600; color: var(--text-dark); }
+
+        /* INPUT WITH ACTION BUTTON */
+        .input-action-wrap { display: flex; gap: 8px; align-items: stretch; }
+        .input-action-wrap input { flex: 1; min-width: 0; }
+        .btn-outline { background: #F8FAFC; border: 1px solid var(--border); color: var(--text-dark); padding: 0 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: background 0.2s; text-decoration: none; min-height: 42px; flex-shrink: 0; }
+        .btn-outline:hover { background: #E2E8F0; }
+
+        /* VISUAL TEMPLATE PICKER */
+        .template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .template-card { border: 2px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 10px; text-align: left; position: relative; }
+        .template-card:hover { border-color: #94A3B8; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .template-card.active { border-color: var(--blue); background: #F8FBFF; box-shadow: 0 0 0 3px rgba(0,123,255,0.12); }
+        .tpl-check { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; display: none; align-items: center; justify-content: center; z-index: 2; }
+        .template-card.active .tpl-check { display: flex; }
+
+        /* MINI PORTAL MOCKUPS */
+        .mini-portal { border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 7px; border: 1px solid rgba(15,23,42,0.08); overflow: hidden; }
+        .mini-header { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+        .mini-wifi { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+        .mini-title { font-size: 0.65rem; font-weight: 700; }
+        .mini-sub { font-size: 0.52rem; opacity: 0.7; }
+        .mini-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 2px; border-radius: 99px; font-size: 0.5rem; font-weight: 700; text-align: center; }
+        .mini-tabs span { padding: 3px 4px; border-radius: 99px; }
+        .mini-list { display: flex; flex-direction: column; gap: 4px; }
+        .mini-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 7px; border-radius: 6px; font-size: 0.56rem; font-weight: 600; }
+        .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .mini-pkg { padding: 6px; border-radius: 7px; display: flex; flex-direction: column; gap: 2px; position: relative; }
+        .mini-pkg-name { font-size: 0.54rem; font-weight: 600; }
+        .mini-pkg-price { font-size: 0.62rem; font-weight: 800; }
+        .mini-badge { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); font-size: 0.44rem; font-weight: 800; padding: 1px 5px; border-radius: 99px; white-space: nowrap; }
+        .mini-cta { text-align: center; padding: 6px; border-radius: 7px; font-size: 0.58rem; font-weight: 700; color: #fff; margin-top: 2px; }
+
+        .mini-portal.classic { background: #F8FAFC; color: #0F172A; }
+        .mini-portal.classic .mini-wifi { background: #E6F7F2; color: #00B37E; }
+        .mini-portal.classic .mini-row { background: #fff; border: 1px solid #E2E8F0; }
+        .mini-portal.classic .mini-row.pop { border-color: #00B37E; background: #F0FDF9; }
+        .mini-portal.classic .mini-cta { background: #00B37E; }
+
+        .mini-portal.modern { background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 100%); color: #0F172A; }
+        .mini-portal.modern .mini-wifi { background: #DBEAFE; color: #007BFF; }
+        .mini-portal.modern .mini-tabs { background: #E2E8F0; }
+        .mini-portal.modern .mini-tabs span:first-child { background: #007BFF; color: #fff; }
+        .mini-portal.modern .mini-pkg { background: #fff; border: 1px solid #E2E8F0; }
+        .mini-portal.modern .mini-pkg.pop { border: 1.5px solid #007BFF; background: #EFF6FF; }
+        .mini-portal.modern .mini-badge { background: #007BFF; color: #fff; }
+        .mini-portal.modern .mini-cta { background: linear-gradient(90deg, #00B37E, #007BFF); }
+
+        .mini-portal.dark { background: linear-gradient(180deg, #0B1120 0%, #0F172A 100%); color: #F8FAFC; border-color: #1E293B; }
+        .mini-portal.dark .mini-wifi { background: rgba(0,179,126,0.18); color: #00E5A0; }
+        .mini-portal.dark .mini-tabs { background: #1E293B; color: #94A3B8; }
+        .mini-portal.dark .mini-tabs span:first-child { background: #00B37E; color: #fff; }
+        .mini-portal.dark .mini-pkg { background: #1E293B; border: 1px solid #334155; }
+        .mini-portal.dark .mini-pkg.pop { border: 1.5px solid #00E5A0; box-shadow: 0 0 8px rgba(0,229,160,0.3); }
+        .mini-portal.dark .mini-badge { background: #00B37E; color: #fff; }
+        .mini-portal.dark .mini-cta { background: linear-gradient(90deg, #00B37E, #007BFF); }
+
+        .tpl-meta { display: flex; flex-direction: column; gap: 2px; }
+        .tpl-name { font-size: 0.84rem; font-weight: 700; color: var(--text-dark); }
+        .tpl-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; }
+
+        /* ACTION ROW */
+        .branding-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .btn-preview { background: #F0FDF9; color: #047857; border: 1px solid #A7F3D0; padding: 12px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; transition: all 0.2s; }
+        .btn-preview:hover { background: #DCFCE7; border-color: #6EE7B7; }
+
+        .btn-primary { background: var(--blue); color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; }
+        .btn-primary:hover { background: #0056b3; }
+        .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        /* TOAST & ANIMATION */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; max-width: 360px; }
+        .toast { background: #1E293B; color: #fff; padding: 14px 16px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 500; opacity: 0; transform: translateY(16px); transition: all 0.3s ease; box-shadow: var(--shadow-md); }
         .toast.show { opacity: 1; transform: translateY(0); }
         .toast.error { border-left: 4px solid #EF4444; }
         .toast.success { border-left: 4px solid var(--primary); }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .spin { animation: spin 1s linear infinite; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .settings-layout { grid-template-columns: 1fr; gap: 16px; }
+            .tabs-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .tab-btn { justify-content: center; text-align: center; padding: 12px 10px; font-size: 0.8rem; }
+            .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
 
         @media (max-width: 768px) {
-            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; }
+            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; height: 100dvh; }
             .sidebar.open { left: 0; }
             .mobile-toggle { display: block; }
-            .dashboard-container { padding: 0 16px 16px; }
-            .settings-layout { flex-direction: column; gap: 16px; }
-            .tabs-sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding-bottom: 8px; }
-            .tab-btn { white-space: nowrap; }
-            .form-grid { grid-template-columns: 1fr; }
-            .tab-content-container { padding: 20px; }
+            .header { padding: 12px 16px; }
+            .dashboard-container { padding: 16px 14px 84px; gap: 16px; }
+            .page-header h1 { font-size: 1.3rem; }
+            .tab-content-container { padding: 18px 16px 22px; }
+            .form-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+            .input-action-wrap { gap: 6px; }
+            .btn-outline { padding: 0 12px; font-size: 0.78rem; }
+            .branding-actions { flex-direction: column; align-items: stretch; }
+            .btn-primary, .btn-preview { width: 100%; }
+            .toast-container { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+        }
+
+        @media (max-width: 560px) {
+            .template-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -135,9 +226,7 @@
 
     <main class="main-content">
         <header class="header">
-            <div style="display: flex; align-items: center; gap: 16px;">
-                <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
-            </div>
+            <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
             <div class="header-profile">
                 <div class="profile-dropdown-container">
                     <button class="profile-btn" id="profileToggleBtn">
@@ -157,8 +246,9 @@
 
         <div class="dashboard-container">
             <div class="page-header">
-                <h1>Platform Settings.</h1>
-                <p>Manage your billing integrations, portal branding, and global platform defaults.</p>
+                <div class="page-eyebrow">Configuration</div>
+                <h1>Platform Settings</h1>
+                <p>Manage your portal branding, PayHero M-Pesa credentials, business profile, and admin security.</p>
             </div>
 
             <div class="settings-layout">
@@ -172,16 +262,101 @@
                 <div class="tab-content-container">
                     <!-- BRANDING TAB -->
                     <div class="tab-pane active" id="tab-branding">
-                        <h2>Captive Portal Branding</h2>
+                        <div class="pane-header">
+                            <div>
+                                <h2>Captive Portal Branding</h2>
+                                <p>Choose your captive portal template, customize your brand colors, and preview live in your browser.</p>
+                            </div>
+                        </div>
                         <form id="formBranding">
+                            <input type="hidden" id="portalTemplate" value="classic">
                             <div class="form-grid">
+                                <div class="form-group full">
+                                    <label>Captive Portal Template</label>
+                                    <div class="template-grid" id="templateGrid">
+                                        <!-- TEMPLATE 1: CLASSIC VERTICAL -->
+                                        <button type="button" class="template-card active" data-template="classic">
+                                            <span class="tpl-check"><i data-lucide="check" width="13"></i></span>
+                                            <div class="mini-portal classic">
+                                                <div class="mini-header">
+                                                    <div class="mini-wifi"><i data-lucide="wifi" width="11"></i></div>
+                                                    <div class="mini-title">Your Wi-Fi</div>
+                                                    <div class="mini-sub">Fast • Secure • Reliable</div>
+                                                </div>
+                                                <div class="mini-list">
+                                                    <div class="mini-row"><span>1 Hour</span><span>KES 10</span></div>
+                                                    <div class="mini-row pop"><span>★ 6 Hours</span><span>KES 20</span></div>
+                                                    <div class="mini-row"><span>1 Day</span><span>KES 30</span></div>
+                                                </div>
+                                                <div class="mini-cta">Pay with M-Pesa</div>
+                                            </div>
+                                            <div class="tpl-meta">
+                                                <div class="tpl-name">Classic Vertical</div>
+                                                <div class="tpl-desc">Simple, familiar vertical package list.</div>
+                                            </div>
+                                        </button>
+
+                                        <!-- TEMPLATE 2: MODERN GRID -->
+                                        <button type="button" class="template-card" data-template="modern_grid">
+                                            <span class="tpl-check"><i data-lucide="check" width="13"></i></span>
+                                            <div class="mini-portal modern">
+                                                <div class="mini-header">
+                                                    <div class="mini-wifi"><i data-lucide="wifi" width="11"></i></div>
+                                                    <div class="mini-title">Your Wi-Fi</div>
+                                                </div>
+                                                <div class="mini-tabs"><span>Buy Plan</span><span>Voucher</span></div>
+                                                <div class="mini-grid">
+                                                    <div class="mini-pkg"><span class="mini-pkg-name">1 Hour</span><span class="mini-pkg-price">KES 10</span></div>
+                                                    <div class="mini-pkg pop"><span class="mini-badge">★ Popular</span><span class="mini-pkg-name">6 Hours</span><span class="mini-pkg-price">KES 20</span></div>
+                                                    <div class="mini-pkg"><span class="mini-pkg-name">1 Day</span><span class="mini-pkg-price">KES 30</span></div>
+                                                    <div class="mini-pkg"><span class="mini-pkg-name">1 Week</span><span class="mini-pkg-price">KES 135</span></div>
+                                                </div>
+                                                <div class="mini-cta">Pay with M-Pesa</div>
+                                            </div>
+                                            <div class="tpl-meta">
+                                                <div class="tpl-name">Modern Grid</div>
+                                                <div class="tpl-desc">Bright 2-column cards with tabbed checkout.</div>
+                                            </div>
+                                        </button>
+
+                                        <!-- TEMPLATE 3: DARK CYBER -->
+                                        <button type="button" class="template-card" data-template="dark_cyber">
+                                            <span class="tpl-check"><i data-lucide="check" width="13"></i></span>
+                                            <div class="mini-portal dark">
+                                                <div class="mini-header">
+                                                    <div class="mini-wifi"><i data-lucide="wifi" width="11"></i></div>
+                                                    <div class="mini-title">Your Wi-Fi</div>
+                                                </div>
+                                                <div class="mini-tabs"><span>Buy Plan</span><span>Voucher</span></div>
+                                                <div class="mini-grid">
+                                                    <div class="mini-pkg"><span class="mini-pkg-name">1 Hour</span><span class="mini-pkg-price">KES 10</span></div>
+                                                    <div class="mini-pkg pop"><span class="mini-badge">★ Popular</span><span class="mini-pkg-name">6 Hours</span><span class="mini-pkg-price">KES 20</span></div>
+                                                    <div class="mini-pkg"><span class="mini-pkg-name">1 Day</span><span class="mini-pkg-price">KES 30</span></div>
+                                                    <div class="mini-pkg"><span class="mini-pkg-name">1 Week</span><span class="mini-pkg-price">KES 135</span></div>
+                                                </div>
+                                                <div class="mini-cta">Pay with M-Pesa</div>
+                                            </div>
+                                            <div class="tpl-meta">
+                                                <div class="tpl-name">Dark Cyber</div>
+                                                <div class="tpl-desc">Sleek dark mode with glowing highlights.</div>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
                                 <div class="form-group">
                                     <label>Primary Theme Color</label>
-                                    <input type="color" id="brandPrimary" value="#00B37E">
+                                    <div class="color-picker-wrap">
+                                        <input type="color" id="brandPrimary" value="#00B37E">
+                                        <span class="color-hex" id="brandPrimaryHex">#00B37E</span>
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Secondary / Accent Color</label>
-                                    <input type="color" id="brandSecondary" value="#007BFF">
+                                    <div class="color-picker-wrap">
+                                        <input type="color" id="brandSecondary" value="#007BFF">
+                                        <span class="color-hex" id="brandSecondaryHex">#007BFF</span>
+                                    </div>
                                 </div>
                                 <div class="form-group full">
                                     <label>Logo Image URL</label>
@@ -193,29 +368,44 @@
                                 </div>
                                 <div class="form-group full">
                                     <label>Welcome Message</label>
-                                    <input type="text" id="brandWelcome" placeholder="Welcome to Brightscale High-Speed Wi-Fi">
+                                    <input type="text" id="brandWelcome" placeholder="Welcome to High-Speed Wi-Fi">
                                 </div>
                             </div>
-                            <button type="submit" class="btn-primary" id="btnBranding"><i data-lucide="save" width="16"></i> Save Branding</button>
+
+                            <div class="branding-actions">
+                                <button type="submit" class="btn-primary" id="btnBranding"><i data-lucide="save" width="16"></i> Save Branding</button>
+                                <button type="button" class="btn-preview" id="btnLivePreview"><i data-lucide="external-link" width="16"></i> Live Preview Portal</button>
+                            </div>
                         </form>
                     </div>
 
                     <!-- PAYHERO TAB -->
                     <div class="tab-pane" id="tab-payhero">
-                        <h2>PayHero Integration</h2>
+                        <div class="pane-header">
+                            <div>
+                                <h2>PayHero Integration</h2>
+                                <p>Connect your PayHero account so customer Wi-Fi payments settle directly to you.</p>
+                            </div>
+                        </div>
                         <form id="formPayhero">
                             <div class="form-grid">
                                 <div class="form-group full">
-                                    <label>PayHero API Key</label>
-                                    <input type="password" id="phApiKey" placeholder="Enter your secret API key">
+                                    <label>PayHero API Key (Basic Auth Token)</label>
+                                    <div class="input-action-wrap">
+                                        <input type="password" id="phApiKey" placeholder="Basic ..." autocomplete="new-password">
+                                        <button type="button" class="btn-outline" id="togglePhKey"><i data-lucide="eye" width="15"></i> Show</button>
+                                    </div>
                                 </div>
                                 <div class="form-group full">
                                     <label>Channel / Service ID</label>
-                                    <input type="text" id="phChannel" placeholder="e.g. 12345">
+                                    <input type="text" id="phChannel" placeholder="e.g. 4863" autocomplete="off">
                                 </div>
                                 <div class="form-group full">
-                                    <label>Webhook URL (Read Only - Paste in PayHero Dashboard)</label>
-                                    <input type="text" readonly value="https://isp.huntjobs.co.ke/api/public/payhero/callback">
+                                    <label>Webhook URL (Paste in PayHero Dashboard)</label>
+                                    <div class="input-action-wrap">
+                                        <input type="text" id="webhookUrl" readonly value="https://isp.huntjobs.co.ke/api/portal/callback">
+                                        <button type="button" class="btn-outline" id="copyWebhookBtn"><i data-lucide="copy" width="15"></i> Copy</button>
+                                    </div>
                                 </div>
                             </div>
                             <button type="submit" class="btn-primary" id="btnPayhero"><i data-lucide="save" width="16"></i> Save Payment Config</button>
@@ -224,16 +414,21 @@
 
                     <!-- BUSINESS TAB -->
                     <div class="tab-pane" id="tab-business">
-                        <h2>Business Profile</h2>
+                        <div class="pane-header">
+                            <div>
+                                <h2>Business Profile</h2>
+                                <p>Used on customer SMS vouchers, portal support strip, and your dashboard.</p>
+                            </div>
+                        </div>
                         <form id="formBusiness">
                             <div class="form-grid">
                                 <div class="form-group full">
                                     <label>ISP / Business Name</label>
-                                    <input type="text" id="bizName" placeholder="e.g. Brightscale Networks">
+                                    <input type="text" id="bizName" placeholder="e.g. Brightscale Networks" required>
                                 </div>
                                 <div class="form-group full">
-                                    <label>Support Contact (Phone / Email)</label>
-                                    <input type="text" id="bizContact" placeholder="e.g. 0700 000 000 or support@isp.com">
+                                    <label>Support Phone</label>
+                                    <input type="text" id="bizContact" placeholder="e.g. 0712345678" required>
                                 </div>
                             </div>
                             <button type="submit" class="btn-primary" id="btnBusiness"><i data-lucide="save" width="16"></i> Save Profile</button>
@@ -242,7 +437,12 @@
 
                     <!-- SECURITY TAB -->
                     <div class="tab-pane" id="tab-security">
-                        <h2>Admin Credentials</h2>
+                        <div class="pane-header">
+                            <div>
+                                <h2>Admin Credentials</h2>
+                                <p>Update your login username or password. Leave a field blank to keep it unchanged.</p>
+                            </div>
+                        </div>
                         <form id="formSecurity">
                             <div class="form-grid">
                                 <div class="form-group full">
@@ -257,7 +457,6 @@
                             <button type="submit" class="btn-primary" id="btnSecurity"><i data-lucide="shield-check" width="16"></i> Update Credentials</button>
                         </form>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -265,5 +464,6 @@
 
     <div class="toast-container" id="toastContainer"></div>
     <script src="settings.js"></script>
+    <script src="license-badge.js"></script>
 </body>
 </html>

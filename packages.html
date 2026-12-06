@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Packages | ISPConnect</title>
+    <title>Packages | Enterprise Billing</title>
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="favicon.jpg">
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="favicon.jpg">
+    <link rel="apple-touch-icon" href="favicon.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -20,37 +23,30 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
 
         /* SIDEBAR */
-        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; }
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
         .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; padding: 0 8px; }
         .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
         .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
         .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
-        
-        .upgrade-card { background: linear-gradient(180deg, #022C22 0%, #064E3B 100%); border-radius: 12px; padding: 20px; color: #fff; margin-top: auto; position: relative; overflow: hidden; }
-        .upgrade-card::before { content: ''; position: absolute; top: -20px; left: -20px; right: -20px; height: 80px; background: radial-gradient(circle, rgba(0,179,126,0.3) 0%, transparent 70%); }
-        .upgrade-card h4, .upgrade-card p, .btn-upgrade { position: relative; z-index: 2; }
-        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; }
-        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; }
-        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; }
 
         .mobile-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 40; display: none; backdrop-filter: blur(2px); }
         .mobile-overlay.active { display: block; }
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-        
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; }
+
         /* HEADER */
-        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; }
-        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); }
+        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.6); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
         .search-container { display: flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 10px 16px; border-radius: 8px; width: 100%; max-width: 350px; border: 1px solid #E2E8F0; }
         .search-container input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.85rem; color: var(--text-dark); }
-        
-        .header-profile { display: flex; align-items: center; gap: 24px; }
+
+        .header-profile { display: flex; align-items: center; gap: 20px; }
         .notification { position: relative; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; }
         .notification-dot { position: absolute; top: 0px; right: 2px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%; border: 2px solid var(--bg); }
-        
+
         .profile-dropdown-container { position: relative; display: inline-block; }
         .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
         .profile-btn:hover { background: #E2E8F0; }
@@ -58,7 +54,7 @@
         .profile-info { text-align: left; }
         .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); }
-        
+
         .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 220px; background: var(--card-bg); border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 8px 0; }
         .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s; }
@@ -67,83 +63,126 @@
         .dropdown-item.text-red:hover { background: #FEF2F2; }
         .dropdown-divider { height: 1px; background: #E2E8F0; margin: 4px 0; }
 
-        .dashboard-container { padding: 0 32px 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .dashboard-container { padding: 24px 32px 40px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; }
         .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; }
 
         /* --- PACKAGES SPECIFIC STYLES --- */
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
         .page-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
         .page-header p { color: var(--text-muted); font-size: 0.85rem; }
-        
-        .btn-primary { background: var(--blue); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; transition: background 0.2s; }
-        .btn-primary:hover { background: #0056b3; }
-        
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 24px; }
-        .kpi-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
-        .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--text-dark); }
 
-        .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; }
-        .filter-tabs { display: flex; gap: 8px; }
+        .btn-primary { background: var(--blue); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; transition: background 0.2s; white-space: nowrap; }
+        .btn-primary:hover { background: #0056b3; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
+        .kpi-val { font-size: 1.6rem; font-weight: 700; color: var(--text-dark); }
+
+        .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; gap: 12px; flex-wrap: wrap; }
+        .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
         .filter-btn { padding: 6px 12px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
         .filter-btn.active { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
-        
-        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+        table { width: 100%; border-collapse: collapse; min-width: 640px; }
         th { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); padding: 12px 20px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
         td { padding: 14px 20px; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid #F8FAFC; vertical-align: middle; white-space: nowrap; }
-        .table-responsive { overflow-x: auto; width: 100%; }
-        
+
         .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
         .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
         .status-success { background: var(--primary-light); color: var(--primary); }
         .status-success .dot { background: var(--primary); }
         .status-failed { background: #FEE2E2; color: #EF4444; }
         .status-failed .dot { background: #EF4444; }
-        
+        .fup-pill { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 600; background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; }
+        .popular-pill { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; vertical-align: middle; }
+        .router-pill { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; margin-right: 4px; padding: 2px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 600; background: var(--blue-light); color: var(--blue); border: 1px solid #BFDBFE; }
+        .router-pill.global { background: #F1F5F9; color: var(--text-muted); border-color: #E2E8F0; }
+
         .action-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 4px; transition: all 0.2s; }
         .action-btn:hover { background: #F1F5F9; color: var(--blue); }
+        .action-btn.popular:hover, .action-btn.popular.active { background: #FEF3C7; color: #D97706; }
         .action-btn.delete:hover { background: #FEF2F2; color: #EF4444; }
 
+        /* CUSTOM DROPDOWN (NO NATIVE BROWSER SELECT) */
+        .custom-select { position: relative; width: 100%; }
+        .custom-select-trigger { width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 8px; background: #fff; color: var(--text-dark); font-size: 0.88rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; text-align: left; }
+        .custom-select-trigger:hover { border-color: #CBD5E1; }
+        .custom-select.open .custom-select-trigger { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,123,255,0.12); }
+        .custom-select-trigger .trigger-left { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .custom-select-trigger .chevron { color: var(--text-muted); transition: transform 0.2s ease; flex-shrink: 0; }
+        .custom-select.open .custom-select-trigger .chevron { transform: rotate(180deg); color: var(--blue); }
+        .custom-select-menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,0.12); padding: 6px; z-index: 60; max-height: 220px; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all 0.18s ease; }
+        .custom-select.open .custom-select-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .custom-select-option { width: 100%; border: none; background: transparent; padding: 9px 10px; border-radius: 7px; font-size: 0.85rem; color: var(--text-dark); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; transition: background 0.15s; }
+        .custom-select-option:hover { background: #F8FAFC; }
+        .custom-select-option.selected { background: var(--blue-light); color: var(--blue); font-weight: 600; }
+        .custom-select-option .opt-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 400; }
+
         /* MODAL STYLES */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 100; display: none; backdrop-filter: blur(2px); justify-content: center; align-items: center; }
-        .modal-overlay.active { display: flex; animation: fadeIn 0.2s; }
-        .modal-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; transform: translateY(20px); transition: transform 0.3s ease; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 100; display: none; backdrop-filter: blur(2px); justify-content: center; align-items: center; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 14px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden; transform: translateY(20px); transition: transform 0.3s ease; }
         .modal-overlay.active .modal-content { transform: translateY(0); }
-        
-        .modal-header { padding: 20px 24px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+
+        .modal-header { padding: 18px 22px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
         .modal-header h2 { font-size: 1.1rem; font-weight: 600; }
-        .close-btn { background: transparent; border: none; cursor: pointer; color: var(--text-muted); }
-        
-        .modal-body { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
-        .form-section { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; }
-        .form-section h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
-        
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .close-btn { background: transparent; border: none; cursor: pointer; color: var(--text-muted); padding: 4px; }
+
+        .modal-body { padding: 20px 22px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 18px; }
+        .form-section { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; }
+        .form-section h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .form-group.full { grid-column: 1 / -1; }
-        .form-group label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
-        .form-group input, .form-group select { padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 0.85rem; outline: none; transition: border 0.2s; }
+        .form-group label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.88rem; outline: none; background: #fff; transition: border 0.2s; }
         .form-group input:focus, .form-group select:focus { border-color: var(--blue); }
-        
-        .modal-footer { padding: 16px 24px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 12px; background: #F8FAFC; }
-        .btn-secondary { background: #fff; border: 1px solid #E2E8F0; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--text-dark); transition: background 0.2s; }
+
+        /* FUP & POPULAR TOGGLE SWITCH */
+        .fup-toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .fup-toggle-row h3 { margin-bottom: 2px; }
+        .fup-hint { font-size: 0.74rem; color: var(--text-muted); }
+        .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 99px; transition: 0.2s; }
+        .slider:before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+        .switch input:checked + .slider { background: #EA580C; }
+        .switch input:checked + .slider:before { transform: translateX(18px); }
+        .switch.popular-switch input:checked + .slider { background: #F59E0B; }
+
+        .modal-footer { padding: 14px 22px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 10px; background: #F8FAFC; flex-shrink: 0; }
+        .btn-secondary { background: #fff; border: 1px solid #E2E8F0; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--text-dark); transition: background 0.2s; }
         .btn-secondary:hover { background: #F8FAFC; }
-        
+
         /* TOAST NOTIFICATION */
-        .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; }
-        .toast { background: #1E293B; color: #fff; padding: 16px 20px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 500; opacity: 0; transform: translateY(20px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; max-width: 360px; }
+        .toast { background: #1E293B; color: #fff; padding: 14px 18px; border-radius: 10px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; opacity: 0; transform: translateY(20px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .toast.show { opacity: 1; transform: translateY(0); }
         .toast.error { border-left: 4px solid #EF4444; }
         .toast.success { border-left: 4px solid var(--primary); }
 
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
         @media (max-width: 768px) {
             .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; }
             .sidebar.open { left: 0; }
-            .header { padding: 16px; }
+            .header { padding: 12px 16px; }
             .mobile-toggle { display: block; }
-            .dashboard-container { padding: 0 16px 16px; }
+            .dashboard-container { padding: 16px 14px 32px; }
+            .page-header h1 { font-size: 1.3rem; }
             .profile-info { display: none; }
-            .kpi-grid { grid-template-columns: 1fr 1fr; }
-            .search-container { display: none; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+            .kpi-val { font-size: 1.35rem; }
+            .header .search-container { display: none; }
+            .toolbar { padding: 14px; }
+            .toolbar .search-container { max-width: none !important; width: 100%; }
+            .form-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 16px; }
+            .toast-container { left: 14px; right: 14px; bottom: 14px; max-width: none; }
         }
     </style>
 </head>
@@ -155,28 +194,22 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
         <div class="logo">
-            <i data-lucide="wifi" stroke-width="3"></i> ISPConnect
+            <i data-lucide="wifi" stroke-width="3"></i> <span id="sidebar-logo-text">ISPConnect</span>
         </div>
         <nav class="nav-menu">
             <a href="dashboard.html" class="nav-item"><i data-lucide="home" width="18"></i> Dashboard</a>
             <a href="mikrotik.html" class="nav-item"><i data-lucide="hard-drive" width="18"></i> MikroTik</a>
             <a href="customers.html" class="nav-item"><i data-lucide="users" width="18"></i> Customers</a>
-            <!-- Packages is Active here -->
             <a href="packages.html" class="nav-item active"><i data-lucide="package" width="18"></i> Packages</a>
+            <a href="voucher.html" class="nav-item"><i data-lucide="ticket" width="18"></i> Vouchers</a>
             <a href="payments.html" class="nav-item"><i data-lucide="file-text" width="18"></i> Payments</a>
             <a href="subscriptions.html" class="nav-item"><i data-lucide="refresh-cw" width="18"></i> Subscriptions</a>
             <a href="sessions.html" class="nav-item"><i data-lucide="monitor-play" width="18"></i> Sessions</a>
             <a href="reports.html" class="nav-item"><i data-lucide="bar-chart-2" width="18"></i> Reports</a>
             <a href="sms.html" class="nav-item"><i data-lucide="message-square" width="18"></i> SMS</a>
+            <a href="license.html" class="nav-item"><i data-lucide="shield-check" width="18"></i> License &amp; Billing</a>
             <a href="settings.html" class="nav-item"><i data-lucide="settings" width="18"></i> Settings</a>
         </nav>
-
-        <div class="upgrade-card">
-            <i data-lucide="wifi" style="color: var(--primary); margin-bottom: 4px;"></i>
-            <h4>Fast. Reliable.<br>Connected.</h4>
-            <p>Powering your internet business with smart billing solutions.</p>
-            <button class="btn-upgrade">Upgrade Plan <i data-lucide="arrow-right" width="14"></i></button>
-        </div>
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -192,26 +225,26 @@
                     <input type="text" placeholder="Search customers, packages...">
                 </div>
             </div>
-            
+
             <div class="header-profile">
                 <div class="notification">
                     <i data-lucide="bell" width="20"></i>
                     <div class="notification-dot"></div>
                 </div>
-                
+
                 <div class="profile-dropdown-container">
                     <button class="profile-btn" id="profileToggleBtn">
                         <div class="avatar" id="navAvatar">--</div>
                         <div class="profile-info">
                             <div class="profile-name" id="navName">Loading...</div>
-                            <div class="profile-role">Administrator</div>
+                            <div class="profile-role" id="navCompany">Administrator</div>
                         </div>
                         <i data-lucide="chevron-down" width="16" color="#94A3B8"></i>
                     </button>
-                    
+
                     <div class="profile-dropdown" id="profileDropdown">
                         <button class="dropdown-item"><i data-lucide="user" width="16"></i> My Profile</button>
-                        <button class="dropdown-item"><i data-lucide="settings" width="16"></i> Settings</button>
+                        <button class="dropdown-item" onclick="window.location.href='settings.html'"><i data-lucide="settings" width="16"></i> Settings</button>
                         <div class="dropdown-divider"></div>
                         <button class="dropdown-item text-red" id="logoutBtn"><i data-lucide="log-out" width="16"></i> Sign Out</button>
                     </div>
@@ -220,7 +253,7 @@
         </header>
 
         <!-- PACKAGES DASHBOARD -->
-        <div class="dashboard-container" style="padding: 32px;">
+        <div class="dashboard-container">
             <div class="page-header">
                 <div>
                     <h1>Your packages.</h1>
@@ -254,9 +287,10 @@
             <!-- MAIN TABLE CARD -->
             <div class="card" style="padding: 0;">
                 <div class="toolbar">
-                    <div class="filter-tabs">
-                        <button class="filter-btn active">All</button>
-                        <button class="filter-btn">Hotspot</button>
+                    <div class="filter-tabs" id="packageFilterTabs">
+                        <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+                        <button type="button" class="filter-btn" data-filter="HOTSPOT">Hotspot</button>
+                        <button type="button" class="filter-btn" data-filter="PPPOE">PPPoE</button>
                     </div>
                     <div class="search-container" style="max-width: 250px; padding: 8px 12px; display: flex;">
                         <i data-lucide="search" width="14" color="#94A3B8"></i>
@@ -294,7 +328,7 @@
             <div class="modal-body">
                 <form id="packageForm">
                     <input type="hidden" id="pkgId">
-                    
+
                     <div class="form-section">
                         <h3><i data-lucide="fingerprint" width="16" color="var(--blue)"></i> Identity</h3>
                         <div class="form-grid">
@@ -306,6 +340,7 @@
                                 <label>TYPE</label>
                                 <select id="pkgType">
                                     <option value="HOTSPOT">HOTSPOT</option>
+                                    <option value="PPPOE">PPPOE (Home / Fiber)</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -314,6 +349,34 @@
                                     <option value="true">Live (Public to customers)</option>
                                     <option value="false">Hidden (Not available)</option>
                                 </select>
+                            </div>
+                            <div class="form-group full" id="routerAssignWrap">
+                                <label>ASSIGN TO ROUTER / SITE</label>
+                                <input type="hidden" id="pkgRouterId" value="">
+                                <div class="custom-select" id="routerCustomSelect">
+                                    <button type="button" class="custom-select-trigger" id="routerSelectTrigger" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="trigger-left">
+                                            <i data-lucide="globe" width="15" color="var(--blue)"></i>
+                                            <span id="routerSelectLabel">All Routers (Global)</span>
+                                        </span>
+                                        <i data-lucide="chevron-down" width="16" class="chevron"></i>
+                                    </button>
+                                    <div class="custom-select-menu" id="routerSelectMenu" role="listbox"></div>
+                                </div>
+                            </div>
+                            <div class="form-group full" id="popularToggleWrap" style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E2E8F0;">
+                                <div class="fup-toggle-row">
+                                    <div>
+                                        <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-dark); display: flex; align-items: center; gap: 6px;">
+                                            <i data-lucide="star" width="14" color="#D97706"></i> Mark as Most Popular
+                                        </div>
+                                        <div class="fup-hint">Highlights this package with a "Most Popular" badge on your captive portal.</div>
+                                    </div>
+                                    <label class="switch popular-switch">
+                                        <input type="checkbox" id="pkgPopular">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -336,16 +399,50 @@
                         <h3><i data-lucide="gauge" width="16" color="var(--purple)"></i> Speed & Limits</h3>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>DOWNLOAD SPEED (Kbps) *</label>
-                                <input type="number" id="pkgDownload" placeholder="e.g. 5120 for 5Mbps" required>
+                                <label>DOWNLOAD SPEED (Mbps) *</label>
+                                <input type="number" id="pkgDownload" step="0.1" min="0.1" placeholder="e.g. 5 for 5 Mbps" required>
                             </div>
                             <div class="form-group">
-                                <label>UPLOAD SPEED (Kbps) *</label>
-                                <input type="number" id="pkgUpload" placeholder="e.g. 5120 for 5Mbps" required>
+                                <label>UPLOAD SPEED (Mbps) *</label>
+                                <input type="number" id="pkgUpload" step="0.1" min="0.1" placeholder="e.g. 5 for 5 Mbps" required>
                             </div>
                             <div class="form-group full">
                                 <label>DEVICES PER ACCOUNT</label>
-                                <input type="number" id="pkgDevices" value="1" required>
+                                <input type="number" id="pkgDevices" value="1" min="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="fup-toggle-row">
+                            <div>
+                                <h3><i data-lucide="shield-alert" width="16" color="#EA580C"></i> Fair Usage Policy (FUP)</h3>
+                                <div class="fup-hint">Automatically throttle heavy users after hitting a data cap.</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="pkgFupEnabled">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-grid" id="fupFieldsContainer" style="display: none; margin-top: 14px;">
+                            <div class="form-group">
+                                <label>DATA CAP (GB) *</label>
+                                <input type="number" id="pkgFupLimitGb" step="0.1" min="0.1" placeholder="e.g. 5 for 5 GB">
+                            </div>
+                            <div class="form-group">
+                                <label>RESET POLICY</label>
+                                <select id="pkgFupResetPolicy">
+                                    <option value="daily">Daily (Midnight EAT)</option>
+                                    <option value="session">Per Session / Plan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>THROTTLED DOWNLOAD (Mbps) *</label>
+                                <input type="number" id="pkgFupDownload" step="0.1" min="0.1" placeholder="e.g. 2">
+                            </div>
+                            <div class="form-group">
+                                <label>THROTTLED UPLOAD (Mbps) *</label>
+                                <input type="number" id="pkgFupUpload" step="0.1" min="0.1" placeholder="e.g. 1">
                             </div>
                         </div>
                     </div>
@@ -358,7 +455,7 @@
         </div>
     </div>
 
-    <!-- CUSTOM CONFIRMATION MODAL (Replaces window.confirm) -->
+    <!-- CUSTOM CONFIRMATION MODAL -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-content" style="max-width: 400px; text-align: center; padding: 32px 24px;">
             <div style="margin-bottom: 24px; color: var(--text-dark);">
@@ -379,5 +476,6 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script src="packages.js"></script>
+    <script src="license-badge.js"></script>
 </body>
 </html>

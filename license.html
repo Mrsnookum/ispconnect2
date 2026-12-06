@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License &amp; Billing | ISPConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #00B37E; --primary-light: #E6F7F2;
+            --blue: #007BFF; --blue-light: #E6F2FF;
+            --amber: #D97706; --amber-light: #FEF3C7;
+            --red: #EF4444; --red-light: #FEE2E2;
+            --text-dark: #1E293B; --text-muted: #64748B;
+            --bg: #F8FAFC; --card-bg: #FFFFFF; --border: #E2E8F0;
+            --sidebar-width: 260px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.02);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
+
+        /* SIDEBAR */
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 24px; padding: 0 8px; }
+        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: all 0.2s; }
+        .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
+        .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
+
+        /* CUSTOM ENTERPRISE LICENSE SIDEBAR CARD */
+        .license-sidebar-card {
+            background: linear-gradient(165deg, #061A14 0%, #064E3B 100%);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            color: #FFFFFF;
+            margin-top: 14px;
+            box-shadow: 0 0 22px rgba(0, 179, 126, 0.16);
+        }
+        .lic-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .lic-badge-title { display: inline-flex; align-items: center; gap: 5px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6EE7B7; }
+        .lic-live-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.65rem; font-weight: 700; color: #34D399; text-transform: uppercase; }
+        .lic-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; }
+        .lic-edition { font-size: 0.82rem; font-weight: 700; color: #FFFFFF; margin-bottom: 10px; letter-spacing: -0.01em; }
+        .lic-rows { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(167, 243, 208, 0.14); border-bottom: 1px solid rgba(167, 243, 208, 0.14); padding: 8px 0; margin-bottom: 10px; }
+        .lic-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; }
+        .lic-row-name { color: #D1FAE5; display: inline-flex; align-items: center; gap: 6px; }
+        .lic-row-val { font-weight: 600; color: #6EE7B7; }
+        .lic-row-val.warn { color: #FBBF24; }
+        .lic-row-val.danger { color: #F87171; }
+        .lic-cta-btn {
+            width: 100%; background: var(--primary); color: #FFFFFF; border: none;
+            padding: 9px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+            text-decoration: none; transition: background 0.2s;
+        }
+        .lic-cta-btn:hover { background: #00996B; }
+
+        /* MAIN & HEADER */
+        .mobile-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 40; display: none; backdrop-filter: blur(2px); }
+        .mobile-overlay.active { display: block; }
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+        .header { background: var(--bg); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.7); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
+        .search-container { display: flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 9px 14px; border-radius: 8px; width: 100%; max-width: 340px; border: 1px solid var(--border); }
+        .search-container input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.84rem; color: var(--text-dark); }
+        .header-profile { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+        .profile-dropdown-container { position: relative; display: inline-block; }
+        .profile-btn { display: flex; align-items: center; gap: 10px; background: transparent; border: none; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+        .profile-btn:hover { background: #E2E8F0; }
+        .avatar { width: 34px; height: 34px; background: var(--blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; flex-shrink: 0; }
+        .profile-info { text-align: left; }
+        .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
+        .profile-role { font-size: 0.7rem; color: var(--text-muted); }
+        .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 200px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 6px 0; }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; }
+        .dropdown-item:hover { background: #F8FAFC; }
+        .dropdown-item.text-red { color: var(--red); }
+
+        /* CONTENT */
+        .dashboard-container { padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; margin: 0 auto; width: 100%; }
+        .page-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+        .page-title-row { display: flex; align-items: center; gap: 12px; }
+        .page-badge-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .page-header h1 { font-size: 1.45rem; font-weight: 700; color: var(--text-dark); }
+        .page-header p { color: var(--text-muted); font-size: 0.84rem; margin-top: 2px; }
+        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 7px; transition: background 0.2s; white-space: nowrap; }
+        .btn-primary:hover { background: #00996B; }
+        .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-blue { background: var(--blue); }
+        .btn-blue:hover { background: #0062CC; }
+        .btn-outline { background: var(--card-bg); color: var(--text-dark); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-outline:hover { background: #F1F5F9; }
+
+        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); padding: 20px; min-width: 0; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #F1F5F9; flex-wrap: wrap; }
+        .card-title { font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--text-dark); }
+        .card-subtitle { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* TABLES & PILLS */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 640px; }
+        th { text-align: left; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); padding: 10px 12px; border-bottom: 1px solid #F1F5F9; text-transform: uppercase; letter-spacing: 0.04em; }
+        td { padding: 14px 12px; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid #F8FAFC; vertical-align: middle; }
+        .service-cell { display: flex; align-items: center; gap: 12px; }
+        .service-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .service-name { font-weight: 600; color: var(--text-dark); }
+        .service-desc { font-size: 0.74rem; color: var(--text-muted); }
+
+        .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; }
+        .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        .pill-active { background: var(--primary-light); color: var(--primary); }
+        .pill-warn { background: var(--amber-light); color: var(--amber); }
+        .pill-expired { background: var(--red-light); color: var(--red); }
+
+        /* MODAL */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(3px); z-index: 9990; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-backdrop.active { display: flex; }
+        .modal-box { background: var(--card-bg); border-radius: 14px; max-width: 420px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); border: 1px solid var(--border); }
+        .modal-box h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+        .modal-box p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.45; }
+        .modal-summary { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 0.82rem; }
+        .modal-summary-row { display: flex; justify-content: space-between; padding: 4px 0; }
+        .modal-summary-total { display: flex; justify-content: space-between; padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--border); font-weight: 700; font-size: 0.92rem; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+        .form-group label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+        .form-group input { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; }
+        .form-group input:focus { border-color: var(--primary); }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+        /* TOAST & SPIN */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; max-width: 360px; }
+        .toast { background: #1E293B; color: #fff; padding: 14px 16px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 500; opacity: 0; transform: translateY(16px); transition: all 0.3s ease; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.error { border-left: 4px solid var(--red); }
+        .toast.success { border-left: 4px solid var(--primary); }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .spin { animation: spin 1s linear infinite; }
+
+        @media (max-width: 768px) {
+            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; height: 100dvh; }
+            .sidebar.open { left: 0; }
+            .mobile-toggle { display: block; }
+            .search-container { display: none; }
+            .profile-info { display: none; }
+            .header { padding: 12px 16px; }
+            .dashboard-container { padding: 16px 14px 32px; gap: 16px; }
+            .card { padding: 16px; }
+            .toast-container { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+
+            table { min-width: 0; }
+            table, thead, tbody, th, td, tr { display: block; width: 100%; }
+            thead { display: none; }
+            tbody tr { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: var(--card-bg); }
+            tbody td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid #F1F5F9; font-size: 0.82rem; text-align: right; }
+            tbody td:last-child { border-bottom: none; padding-bottom: 0; }
+            tbody td::before { content: attr(data-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; text-align: left; }
+            .service-cell { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo"><i data-lucide="wifi" stroke-width="3"></i> ISPConnect</div>
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-item"><i data-lucide="home" width="18"></i> Dashboard</a>
+            <a href="mikrotik.html" class="nav-item"><i data-lucide="hard-drive" width="18"></i> MikroTik</a>
+            <a href="customers.html" class="nav-item"><i data-lucide="users" width="18"></i> Customers</a>
+            <a href="packages.html" class="nav-item"><i data-lucide="package" width="18"></i> Packages</a>
+            <a href="voucher.html" class="nav-item"><i data-lucide="ticket" width="18"></i> Vouchers</a>
+            <a href="payments.html" class="nav-item"><i data-lucide="file-text" width="18"></i> Payments</a>
+            <a href="subscriptions.html" class="nav-item"><i data-lucide="refresh-cw" width="18"></i> Subscriptions</a>
+            <a href="sessions.html" class="nav-item"><i data-lucide="monitor-play" width="18"></i> Sessions</a>
+            <a href="reports.html" class="nav-item"><i data-lucide="bar-chart-2" width="18"></i> Reports</a>
+            <a href="sms.html" class="nav-item"><i data-lucide="message-square" width="18"></i> SMS</a>
+            <a href="license.html" class="nav-item active"><i data-lucide="shield-check" width="18"></i> License &amp; Billing</a>
+            <a href="settings.html" class="nav-item"><i data-lucide="settings" width="18"></i> Settings</a>
+        </nav>
+
+        <!-- CUSTOM ENTERPRISE LICENSE SIDEBAR CARD -->
+        <div class="license-sidebar-card" id="sidebarLicenseCard">
+            <div class="lic-card-top">
+                <span class="lic-badge-title"><i data-lucide="shield-check" width="13"></i> Enterprise License</span>
+                <span class="lic-live-pill" id="sidebarLicBadge"><span class="lic-live-dot"></span> LIVE</span>
+            </div>
+            <div class="lic-edition">ACTIVE • DEDICATED EDITION</div>
+            <div class="lic-rows" id="sidebarLicRows">
+                <div class="lic-row"><span class="lic-row-name">VPS Server</span><span class="lic-row-val" id="sb-vps">--</span></div>
+                <div class="lic-row"><span class="lic-row-name">Web Hosting</span><span class="lic-row-val" id="sb-hosting">--</span></div>
+                <div class="lic-row"><span class="lic-row-name">Custom Domain</span><span class="lic-row-val" id="sb-domain">--</span></div>
+            </div>
+            <a href="license.html" class="lic-cta-btn" id="sidebarLicCta">
+                <span>Renew / Manage Licenses</span>
+                <i data-lucide="arrow-up-right" width="14"></i>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div style="display: flex; align-items: center; gap: 14px; flex: 1;">
+                <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
+                <div class="search-container">
+                    <i data-lucide="search" width="16" color="#94A3B8"></i>
+                    <input type="text" id="searchServices" placeholder="Search services or receipts...">
+                </div>
+            </div>
+
+            <div class="header-profile">
+                <div class="profile-dropdown-container">
+                    <button class="profile-btn" id="profileToggleBtn">
+                        <div class="avatar" id="navAvatar">--</div>
+                        <div class="profile-info">
+                            <div class="profile-name" id="navName">Loading...</div>
+                            <div class="profile-role">Administrator</div>
+                        </div>
+                        <i data-lucide="chevron-down" width="16" color="#94A3B8"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <button class="dropdown-item" onclick="window.location.href='settings.html'"><i data-lucide="settings" width="16"></i> Settings</button>
+                        <button class="dropdown-item text-red" id="logoutBtn"><i data-lucide="log-out" width="16"></i> Sign Out</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="page-top">
+                <div class="page-header">
+                    <div class="page-title-row">
+                        <div class="page-badge-icon"><i data-lucide="credit-card" width="20"></i></div>
+                        <div>
+                            <h1>License &amp; Billing</h1>
+                            <p>Manage your Enterprise infrastructure renewals and platform receipts.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-outline" id="btnRefreshLicense"><i data-lucide="refresh-cw" width="15"></i> Refresh</button>
+                    <button class="btn-primary" id="btnRenewAll"><i data-lucide="zap" width="15"></i> Renew All Due</button>
+                </div>
+            </div>
+
+            <!-- TRACKED INFRASTRUCTURE SERVICES -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title"><i data-lucide="layers" width="18" color="var(--primary)"></i> Tracked Infrastructure Services</h2>
+                        <div class="card-subtitle">Your core infrastructure and enterprise license items.</div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Cost</th>
+                                <th>Cycle</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="licenseServicesBody">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading infrastructure services...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PLATFORM RECEIPTS LEDGER -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title"><i data-lucide="receipt" width="18" color="var(--blue)"></i> Platform Receipts Ledger</h2>
+                        <div class="card-subtitle">Recent license renewal transactions and M-Pesa receipts.</div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction Type</th>
+                                <th>Payment Method</th>
+                                <th>Receipt Number</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="licenseLedgerBody">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading receipts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- M-PESA RENEWAL MODAL -->
+    <div class="modal-backdrop" id="renewModal">
+        <div class="modal-box">
+            <h3>Renew via M-Pesa</h3>
+            <p>Confirm the selected service(s) and enter the M-Pesa phone number to receive an STK Push.</p>
+            <div class="modal-summary" id="renewModalSummary"></div>
+            <form id="formRenewLicense">
+                <div class="form-group">
+                    <label>M-Pesa Phone Number</label>
+                    <input type="tel" id="renewPhoneInput" placeholder="e.g. 0712345678" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline" id="btnCancelRenew">Cancel</button>
+                    <button type="submit" class="btn-primary" id="btnConfirmRenew"><i data-lucide="smartphone" width="15"></i> Send STK Push</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="license.js"></script>
+</body>
+</html>

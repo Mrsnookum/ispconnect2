@@ -20,16 +20,16 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
 
         /* SIDEBAR */
-        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; }
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
         .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; padding: 0 8px; }
-        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; cursor: pointer; }
         .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
         .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
-        
+
         .upgrade-card { background: linear-gradient(180deg, #022C22 0%, #064E3B 100%); border-radius: 12px; padding: 20px; color: #fff; margin-top: auto; position: relative; overflow: hidden; }
         .upgrade-card::before { content: ''; position: absolute; top: -20px; left: -20px; right: -20px; height: 80px; background: radial-gradient(circle, rgba(0,179,126,0.3) 0%, transparent 70%); }
         .upgrade-card h4, .upgrade-card p, .btn-upgrade { position: relative; z-index: 2; }
@@ -42,18 +42,18 @@
         .mobile-overlay.active { display: block; }
 
         /* MAIN CONTENT */
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-        
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; }
+
         /* HEADER */
-        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; }
-        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); }
+        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.6); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
         .search-container { display: flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 10px 16px; border-radius: 8px; width: 100%; max-width: 350px; border: 1px solid #E2E8F0; }
         .search-container input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.85rem; color: var(--text-dark); }
-        
-        .header-profile { display: flex; align-items: center; gap: 24px; }
+
+        .header-profile { display: flex; align-items: center; gap: 20px; }
         .notification { position: relative; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; }
         .notification-dot { position: absolute; top: 0px; right: 2px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%; border: 2px solid var(--bg); }
-        
+
         /* DROPDOWN MENU CSS */
         .profile-dropdown-container { position: relative; display: inline-block; }
         .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
@@ -62,7 +62,7 @@
         .profile-info { text-align: left; }
         .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); }
-        
+
         .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 220px; background: var(--card-bg); border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 8px 0; }
         .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s; }
@@ -72,40 +72,42 @@
         .dropdown-divider { height: 1px; background: #E2E8F0; margin: 4px 0; }
 
         /* DASHBOARD LAYOUT */
-        .dashboard-container { padding: 0 32px 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; margin: 0 auto; width: 100%; }
-        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); padding: 20px; overflow: hidden; }
-        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .dashboard-container { padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); padding: 20px; overflow: hidden; min-width: 0; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
         .card-title-group { display: flex; flex-direction: column; gap: 4px; }
         .card-title { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 600; color: var(--text-dark); }
         .card-subtitle { font-size: 0.75rem; color: var(--text-muted); }
-        
+
         /* KPIs */
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-        .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-        .kpi-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+        .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px; }
+        .kpi-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .kpi-spark { width: 60px; height: 30px; flex-shrink: 0; }
         .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
-        .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; letter-spacing: -0.02em; }
-        .kpi-trend { font-size: 0.75rem; color: #94A3B8; display: flex; align-items: center; gap: 6px; }
-        .trend-badge { display: flex; align-items: center; gap: 2px; font-weight: 600; }
+        .kpi-val { font-size: 1.65rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; letter-spacing: -0.02em; word-break: break-word; }
+        .kpi-trend { font-size: 0.72rem; color: #94A3B8; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .trend-badge { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; }
         .trend-up { color: var(--primary); }
         .trend-down { color: #EF4444; }
 
         /* SPLIT GRIDS */
-        .middle-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
-        
+        .middle-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; }
+        .chart-wrapper { position: relative; height: 250px; width: 100%; }
+
         .toggles { display: flex; gap: 2px; border: 1px solid #E2E8F0; padding: 2px; border-radius: 6px; }
         .toggles button { background: transparent; border: none; padding: 4px 12px; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); border-radius: 4px; cursor: pointer; transition: all 0.2s; }
         .toggles button.active { background: var(--blue); color: #fff; }
 
         /* TABLES */
-        .table-responsive { overflow-x: auto; width: 100%; }
-        table { width: 100%; border-collapse: collapse; min-width: 400px; }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+        table { width: 100%; border-collapse: collapse; min-width: 320px; }
         th { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); padding-bottom: 12px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
         td { padding: 14px 0; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid #F8FAFC; vertical-align: middle; white-space: nowrap; padding-right: 16px; }
-        
+
         .customer-cell { display: flex; align-items: center; gap: 12px; font-weight: 500; }
-        .avatar-sm { width: 24px; height: 24px; border-radius: 50%; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
-        
+        .avatar-sm { width: 24px; height: 24px; border-radius: 50%; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; flex-shrink: 0; }
+
         .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
         .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
         .status-success { background: var(--primary-light); color: var(--primary); }
@@ -121,13 +123,13 @@
         .progress-text { font-size: 0.75rem; color: var(--text-muted); min-width: 90px; text-align: right; }
 
         /* ROUTER STATUS */
-        .router-list { display: flex; flex-direction: column; gap: 24px; }
+        .router-list { display: flex; flex-direction: column; gap: 20px; }
         .router-item { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .router-info { display: flex; align-items: center; gap: 16px; }
-        .router-icon { width: 40px; height: 40px; background: var(--blue-light); color: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .router-info { display: flex; align-items: center; gap: 14px; }
+        .router-icon { width: 40px; height: 40px; background: var(--blue-light); color: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .router-details h5 { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
         .router-details p { font-size: 0.7rem; color: var(--text-muted); }
-        
+
         .router-state { display: flex; align-items: center; gap: 16px; }
         .state-text-group { text-align: right; }
         .state-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--primary); margin-bottom: 4px; justify-content: flex-end; }
@@ -135,28 +137,40 @@
         .state-meta { font-size: 0.7rem; color: #94A3B8; }
 
         /* TOAST NOTIFICATION */
-        .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; }
-        .toast { background: #1E293B; color: #fff; padding: 16px 20px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 500; opacity: 0; transform: translateY(20px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; max-width: 360px; }
+        .toast { background: #1E293B; color: #fff; padding: 14px 18px; border-radius: 10px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; opacity: 0; transform: translateY(20px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .toast.show { opacity: 1; transform: translateY(0); }
         .toast.error { border-left: 4px solid #EF4444; }
         .toast.success { border-left: 4px solid var(--primary); }
 
         /* RESPONSIVE DESIGN */
         @media (max-width: 1200px) {
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @media (max-width: 992px) {
+        @media (max-width: 1024px) {
             .middle-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; }
+            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; height: 100dvh; }
             .sidebar.open { left: 0; }
-            .header { padding: 16px; }
+            .header { padding: 12px 14px; }
             .mobile-toggle { display: block; }
-            .dashboard-container { padding: 0 16px 16px; }
+            .dashboard-container { padding: 14px 12px 32px; gap: 14px; }
+            .card { padding: 14px; }
             .profile-info { display: none; }
-            .kpi-grid { grid-template-columns: 1fr; }
             .search-container { display: none; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .kpi-grid .card { padding: 12px 14px; }
+            .kpi-top { margin-bottom: 8px; }
+            .kpi-icon { width: 32px; height: 32px; }
+            .kpi-label { font-size: 0.74rem; }
+            .kpi-val { font-size: 1.2rem; margin-bottom: 6px; }
+            .kpi-trend { font-size: 0.66rem; gap: 4px; }
+            .kpi-spark { width: 42px; height: 22px; }
+            .chart-wrapper { height: 200px; }
+            td { padding: 11px 10px 11px 0; font-size: 0.8rem; }
+            .customer-cell { gap: 8px; }
+            .toast-container { left: 14px; right: 14px; bottom: 14px; max-width: none; }
         }
     </style>
 </head>
@@ -175,6 +189,7 @@
             <a href="mikrotik.html" class="nav-item"><i data-lucide="hard-drive" width="18"></i> MikroTik</a>
             <a href="customers.html" class="nav-item"><i data-lucide="users" width="18"></i> Customers</a>
             <a href="packages.html" class="nav-item"><i data-lucide="package" width="18"></i> Packages</a>
+            <a href="voucher.html" class="nav-item"><i data-lucide="ticket" width="18"></i> Vouchers</a>
             <a href="payments.html" class="nav-item"><i data-lucide="file-text" width="18"></i> Payments</a>
             <a href="subscriptions.html" class="nav-item"><i data-lucide="refresh-cw" width="18"></i> Subscriptions</a>
             <a href="sessions.html" class="nav-item"><i data-lucide="monitor-play" width="18"></i> Sessions</a>
@@ -204,13 +219,13 @@
                     <input type="text" placeholder="Search customers, packages...">
                 </div>
             </div>
-            
+
             <div class="header-profile">
                 <div class="notification">
                     <i data-lucide="bell" width="20"></i>
                     <div class="notification-dot"></div>
                 </div>
-                
+
                 <div class="profile-dropdown-container">
                     <button class="profile-btn" id="profileToggleBtn">
                         <div class="avatar" id="navAvatar">--</div>
@@ -220,12 +235,12 @@
                         </div>
                         <i data-lucide="chevron-down" width="16" color="#94A3B8"></i>
                     </button>
-                    
+
                     <div class="profile-dropdown" id="profileDropdown">
-                        <button class="dropdown-item">
+                        <button class="dropdown-item" onclick="window.location.href='settings.html'">
                             <i data-lucide="user" width="16"></i> My Profile
                         </button>
-                        <button class="dropdown-item">
+                        <button class="dropdown-item" onclick="window.location.href='settings.html'">
                             <i data-lucide="settings" width="16"></i> Settings
                         </button>
                         <div class="dropdown-divider"></div>
@@ -234,18 +249,17 @@
                         </button>
                     </div>
                 </div>
-
             </div>
         </header>
 
         <div class="dashboard-container">
-            
+
             <!-- KPIs -->
             <div class="kpi-grid">
                 <div class="card">
                     <div class="kpi-top">
                         <div class="kpi-icon" style="background: var(--primary-light); color: var(--primary);"><i data-lucide="receipt" width="18"></i></div>
-                        <div style="width: 60px; height: 30px;"><canvas id="spark-revenue"></canvas></div>
+                        <div class="kpi-spark"><canvas id="spark-revenue"></canvas></div>
                     </div>
                     <div class="kpi-label">Total Revenue</div>
                     <div class="kpi-val" id="val-revenue">--</div>
@@ -253,11 +267,11 @@
                         <span class="trend-badge" id="badge-revenue"><i id="icon-revenue" data-lucide="minus" width="14"></i> <span id="pct-revenue">0%</span></span> vs. last period
                     </div>
                 </div>
-                
+
                 <div class="card">
                     <div class="kpi-top">
                         <div class="kpi-icon" style="background: var(--blue-light); color: var(--blue);"><i data-lucide="users" width="18"></i></div>
-                        <div style="width: 60px; height: 30px;"><canvas id="spark-customers"></canvas></div>
+                        <div class="kpi-spark"><canvas id="spark-customers"></canvas></div>
                     </div>
                     <div class="kpi-label">Active Customers</div>
                     <div class="kpi-val" id="val-customers">--</div>
@@ -269,7 +283,7 @@
                 <div class="card">
                     <div class="kpi-top">
                         <div class="kpi-icon" style="background: var(--purple-light); color: var(--purple);"><i data-lucide="wifi" width="18"></i></div>
-                        <div style="width: 60px; height: 30px;"><canvas id="spark-online"></canvas></div>
+                        <div class="kpi-spark"><canvas id="spark-online"></canvas></div>
                     </div>
                     <div class="kpi-label">Online Users</div>
                     <div class="kpi-val" id="val-online">--</div>
@@ -281,7 +295,7 @@
                 <div class="card">
                     <div class="kpi-top">
                         <div class="kpi-icon" style="background: #F1F5F9; color: var(--blue);"><i data-lucide="clock" width="18"></i></div>
-                        <div style="width: 60px; height: 30px;"><canvas id="spark-sessions"></canvas></div>
+                        <div class="kpi-spark"><canvas id="spark-sessions"></canvas></div>
                     </div>
                     <div class="kpi-label">Total Sessions</div>
                     <div class="kpi-val" id="val-sessions">--</div>
@@ -306,7 +320,7 @@
                             <button data-period="1Y">1Y</button>
                         </div>
                     </div>
-                    <div style="height: 250px; width: 100%;">
+                    <div class="chart-wrapper">
                         <canvas id="revenueChart"></canvas>
                     </div>
                 </div>
@@ -368,7 +382,7 @@
                         </div>
                     </div>
                     <div class="router-list">
-                        
+
                         <div class="router-item">
                             <div class="router-info">
                                 <div class="router-icon"><i data-lucide="hard-drive" width="20"></i></div>
@@ -423,7 +437,7 @@
 
     <!-- TOAST NOTIFICATIONS -->
     <div class="toast-container" id="toastContainer"></div>
-
     <script src="dashboard.js"></script>
+    <script src="license-badge.js"></script>
 </body>
 </html>

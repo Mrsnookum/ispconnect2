@@ -1,17 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
     lucide.createIcons();
-    
+
     // --- AUTHENTICATION LOGIC ---
     const adminName = localStorage.getItem("adminName");
     if (!adminName) {
-        window.location.href = 'register.html?view=login';
+        window.location.href = '/register.html?view=login';
         return;
     }
     document.getElementById("navName").textContent = adminName;
     document.getElementById("navAvatar").textContent = adminName.substring(0, 2).toUpperCase();
 
     document.getElementById("profileToggleBtn").addEventListener("click", (e) => {
-        e.stopPropagation(); 
+        e.stopPropagation();
         document.getElementById("profileDropdown").classList.toggle("active");
     });
     document.addEventListener("click", (e) => {
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     document.getElementById("logoutBtn").addEventListener("click", () => {
         localStorage.removeItem("adminName");
-        window.location.href = 'register.html?view=login';
+        window.location.href = '/register.html?view=login';
     });
 
     const sidebar = document.getElementById("sidebar");
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mobileOverlay.classList.remove("active");
     });
 
-    window.showToast = function(message, type = "error") {
+    window.showToast = function (message, type = "error") {
         const container = document.getElementById("toastContainer");
         const toast = document.createElement("div");
         toast.className = `toast ${type}`;
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toast.classList.remove("show");
             setTimeout(() => toast.remove(), 300);
         }, 3000);
-    }
+    };
 
     // --- SESSIONS DATA ENGINE ---
     const API_BASE = 'https://isp.huntjobs.co.ke/api/admin';
@@ -66,9 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function formatDate(dateString) {
         if (!dateString) return "N/A";
-        return new Date(dateString).toLocaleString('en-KE', { 
-            month: 'short', day: 'numeric', 
-            hour: '2-digit', minute: '2-digit' 
+        return new Date(dateString).toLocaleString('en-KE', {
+            month: 'short', day: 'numeric',
+            hour: '2-digit', minute: '2-digit'
         });
     }
 
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const res = await fetch(`${API_BASE}/sessions`);
             if (!res.ok) throw new Error("Failed");
             allSessions = await res.json();
-            
+
             updateKPIs(allSessions);
             renderSessions();
         } catch (err) {
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         data.forEach(s => {
             const isLive = !s.acctstoptime;
             if (isLive) activeCount++;
-            
+
             const up = s.acctinputoctets || 0;
             const down = s.acctoutputoctets || 0;
             totalBytes += (up + down);
@@ -107,15 +107,16 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderSessions() {
         const tbody = document.getElementById('sessions-tbody');
         const searchTerm = document.getElementById('searchSessions').value.toLowerCase();
-        
+
         const filteredData = allSessions.filter(s => {
             const isLive = !s.acctstoptime;
             if (currentFilter === 'active' && !isLive) return false;
-            
+            if (currentFilter === 'fup' && !s.fup_throttled) return false;
+
             const username = (s.username || '').toLowerCase();
             const ip = (s.framedipaddress || '').toLowerCase();
             const mac = (s.callingstationid || '').toLowerCase();
-            
+
             return username.includes(searchTerm) || ip.includes(searchTerm) || mac.includes(searchTerm);
         });
 
@@ -126,30 +127,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
         tbody.innerHTML = filteredData.map(s => {
             const isLive = !s.acctstoptime;
+            const isFup = Boolean(s.fup_throttled);
             const statusClass = isLive ? 'status-live' : 'status-closed';
             const statusText = isLive ? 'LIVE' : 'CLOSED';
-            
+
             const username = s.username || 'Anonymous';
+            const encodedUser = encodeURIComponent(username);
             const ip = s.framedipaddress || 'No IP';
             const mac = s.callingstationid || 'No MAC';
-            
+
             const upload = formatBytes(s.acctinputoctets);
             const download = formatBytes(s.acctoutputoctets);
-            
-            let actions = '';
+            const fupBadge = isFup ? `<span class="fup-badge">FUP</span>` : '';
+
+            const actionButtons = [];
+            if (isFup && s.username) {
+                actionButtons.push(`
+                    <button class="action-btn-fup" onclick="resetUserFup('${encodedUser}')" title="Restore full speed">
+                        <i data-lucide="rotate-ccw" width="14"></i> Reset FUP
+                    </button>
+                `);
+            }
             if (isLive) {
-                actions = `
+                actionButtons.push(`
                     <button class="action-btn" onclick="terminateSession('${s.radacctid || s.id}')">
                         <i data-lucide="power" width="14"></i> Disconnect
                     </button>
-                `;
-            } else {
-                actions = `<span style="font-size: 0.75rem; color: var(--text-muted);">Session Ended</span>`;
+                `);
             }
+
+            const actions = actionButtons.length > 0
+                ? `<div class="actions-wrap">${actionButtons.join('')}</div>`
+                : `<span style="font-size: 0.75rem; color: var(--text-muted);">Session Ended</span>`;
 
             return `
                 <tr>
-                    <td><span class="code-pill">${username}</span></td>
+                    <td><span class="code-pill">${username}</span>${fupBadge}</td>
                     <td>
                         <div style="font-weight: 600; color: var(--text-dark);">${ip}</div>
                         <div style="font-size: 0.7rem; color: var(--text-muted); font-family: monospace;">${mac}</div>
@@ -182,16 +195,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     document.getElementById('searchSessions').addEventListener('input', renderSessions);
 
+    // Reset FUP Action
+    window.resetUserFup = async function (encodedUsername) {
+        const username = decodeURIComponent(encodedUsername);
+        try {
+            const res = await fetch(`${API_BASE}/sessions/${encodedUsername}/reset-fup`, {
+                method: 'POST'
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.detail || "Failed to reset FUP");
+
+            showToast(`FUP reset for ${username}${data.coa_ack ? ' (Live speed restored)' : ''}.`, "success");
+            loadSessions();
+        } catch (err) {
+            console.error(err);
+            showToast(err.message || "Failed to reset FUP for user.", "error");
+        }
+    };
+
     // Disconnect Action
-    window.terminateSession = async function(sessionId) {
+    window.terminateSession = async function (sessionId) {
         try {
             const res = await fetch(`${API_BASE}/sessions/${sessionId}/disconnect`, { method: 'POST' });
-            if (!res.ok) throw new Error("Failed to disconnect");
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.detail || "Failed to disconnect");
+
             showToast("Disconnect command sent to router.", "success");
             loadSessions();
         } catch (err) {
             console.error(err);
-            showToast("Failed to disconnect active user session.", "error");
+            showToast(err.message || "Failed to disconnect active user session.", "error");
         }
     };
 

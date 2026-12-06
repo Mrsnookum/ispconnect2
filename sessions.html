@@ -19,36 +19,36 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        body { background: var(--bg); color: var(--text-dark); display: flex; min-height: 100vh; height: 100dvh; overflow: hidden; }
 
         /* SIDEBAR */
-        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; }
+        .sidebar { width: var(--sidebar-width); background: var(--card-bg); border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; padding: 24px 20px; z-index: 50; transition: left 0.3s ease; flex-shrink: 0; }
         .logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; padding: 0 8px; }
-        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
         .nav-item:hover { background: #F8FAFC; color: var(--text-dark); }
         .nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
-        
+
         .upgrade-card { background: linear-gradient(180deg, #022C22 0%, #064E3B 100%); border-radius: 12px; padding: 20px; color: #fff; margin-top: auto; position: relative; overflow: hidden; }
         .upgrade-card::before { content: ''; position: absolute; top: -20px; left: -20px; right: -20px; height: 80px; background: radial-gradient(circle, rgba(0,179,126,0.3) 0%, transparent 70%); }
-        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; position: relative; z-index: 2;}
-        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; position: relative; z-index: 2;}
-        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;}
+        .upgrade-card h4 { font-size: 0.95rem; margin: 12px 0 6px; font-weight: 600; position: relative; z-index: 2; }
+        .upgrade-card p { font-size: 0.75rem; color: #A7F3D0; margin-bottom: 16px; line-height: 1.4; position: relative; z-index: 2; }
+        .btn-upgrade { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
 
         .mobile-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 40; display: none; backdrop-filter: blur(2px); }
         .mobile-overlay.active { display: block; }
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-        
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; }
+
         /* HEADER */
-        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; }
-        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); }
+        .header { background: var(--bg); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; gap: 16px; border-bottom: 1px solid rgba(226,232,240,0.6); }
+        .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-dark); padding: 4px; }
         .search-container { display: flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 10px 16px; border-radius: 8px; width: 100%; max-width: 350px; border: 1px solid #E2E8F0; }
         .search-container input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.85rem; color: var(--text-dark); }
-        
-        .header-profile { display: flex; align-items: center; gap: 24px; }
+
+        .header-profile { display: flex; align-items: center; gap: 20px; }
         .notification { position: relative; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; }
         .notification-dot { position: absolute; top: 0px; right: 2px; width: 8px; height: 8px; background: #EF4444; border-radius: 50%; border: 2px solid var(--bg); }
-        
+
         .profile-dropdown-container { position: relative; display: inline-block; }
         .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
         .profile-btn:hover { background: #E2E8F0; }
@@ -56,7 +56,7 @@
         .profile-info { text-align: left; }
         .profile-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); }
-        
+
         .profile-dropdown { position: absolute; top: 100%; right: 0; margin-top: 8px; width: 220px; background: var(--card-bg); border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 100; padding: 8px 0; }
         .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; width: 100%; border: none; background: transparent; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s; }
@@ -65,27 +65,28 @@
         .dropdown-item.text-red:hover { background: #FEF2F2; }
         .dropdown-divider { height: 1px; background: #E2E8F0; margin: 4px 0; }
 
-        .dashboard-container { padding: 0 32px 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; gap: 24px; }
-        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; padding: 20px; }
+        /* DASHBOARD CONTAINER */
+        .dashboard-container { padding: 32px; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; width: 100%; gap: 24px; }
+        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); overflow: hidden; padding: 20px; min-width: 0; }
 
         /* PAGE SPECIFIC STYLES */
         .page-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
         .page-header p { color: var(--text-muted); font-size: 0.85rem; }
-        
-        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
         .kpi-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
         .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--text-dark); }
 
         .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; flex-wrap: wrap; gap: 12px; }
-        .filter-tabs { display: flex; gap: 8px; }
-        .filter-btn { padding: 6px 12px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+        .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 6px 12px; border-radius: 99px; border: 1px solid #E2E8F0; background: transparent; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
         .filter-btn.active { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
-        
+
         table { width: 100%; border-collapse: collapse; min-width: 900px; }
         th { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); padding: 12px 20px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
         td { padding: 14px 20px; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid #F8FAFC; vertical-align: middle; white-space: nowrap; }
-        .table-responsive { overflow-x: auto; width: 100%; }
-        
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+
         .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
         .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
         .status-live { background: var(--primary-light); color: var(--primary); }
@@ -93,12 +94,17 @@
         .status-closed { background: #F1F5F9; color: var(--text-muted); }
         .status-closed .dot { background: var(--text-muted); }
 
+        .fup-badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; }
+
         .code-pill { background: var(--blue-light); padding: 4px 8px; border-radius: 6px; font-family: monospace; font-weight: 600; color: var(--blue); font-size: 0.75rem; border: 1px solid #BAE6FD; }
         .data-usage { font-size: 0.75rem; font-weight: 500; color: var(--text-dark); display: flex; gap: 8px; }
         .data-usage span { color: var(--text-muted); font-size: 0.7rem; }
-        
+
+        .actions-wrap { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
         .action-btn { background: #FEF2F2; border: 1px solid #FCA5A5; color: #EF4444; cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; }
         .action-btn:hover { background: #EF4444; color: #fff; }
+        .action-btn-fup { background: #FFF7ED; border: 1px solid #FDBA74; color: #EA580C; cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; }
+        .action-btn-fup:hover { background: #EA580C; color: #fff; }
 
         /* TOAST NOTIFICATION */
         .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; }
@@ -108,13 +114,36 @@
         .toast.success { border-left: 4px solid var(--primary); }
 
         @media (max-width: 1024px) {
-            .kpi-grid { grid-template-columns: 1fr; }
-            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; }
+            .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; height: 100dvh; }
             .sidebar.open { left: 0; }
             .mobile-toggle { display: block; }
-            .dashboard-container { padding: 0 16px 16px; }
             .profile-info { display: none; }
-            .search-container { display: none; }
+            .header .search-container { display: none; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .kpi-grid > .card:nth-child(3) { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 12px 14px; }
+            .dashboard-container { padding: 14px 12px 32px; gap: 16px; }
+            .page-header h1 { font-size: 1.3rem; }
+
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .kpi-grid > .card { padding: 12px 14px !important; }
+            .kpi-grid > .card:nth-child(3) { grid-column: 1 / -1; }
+            .kpi-val { font-size: 1.35rem; }
+
+            .toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+            .filter-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+            .filter-tabs::-webkit-scrollbar { display: none; }
+            .filter-tabs .filter-btn { flex-shrink: 0; }
+            .toolbar .search-container { max-width: 100% !important; width: 100%; }
+
+            table { min-width: 680px; }
+            th { padding: 10px 12px; }
+            td { padding: 12px; font-size: 0.8rem; }
+
+            .toast-container { left: 14px; right: 14px; bottom: 14px; }
         }
     </style>
 </head>
@@ -150,7 +179,7 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
         <header class="header">
-            <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
                 <button class="mobile-toggle" id="mobileToggle">
                     <i data-lucide="menu"></i>
                 </button>
@@ -159,13 +188,13 @@
                     <input type="text" placeholder="Search sessions...">
                 </div>
             </div>
-            
+
             <div class="header-profile">
                 <div class="notification">
                     <i data-lucide="bell" width="20"></i>
                     <div class="notification-dot"></div>
                 </div>
-                
+
                 <div class="profile-dropdown-container">
                     <button class="profile-btn" id="profileToggleBtn">
                         <div class="avatar" id="navAvatar">--</div>
@@ -175,7 +204,7 @@
                         </div>
                         <i data-lucide="chevron-down" width="16" color="#94A3B8"></i>
                     </button>
-                    
+
                     <div class="profile-dropdown" id="profileDropdown">
                         <button class="dropdown-item"><i data-lucide="user" width="16"></i> My Profile</button>
                         <button class="dropdown-item"><i data-lucide="settings" width="16"></i> Settings</button>
@@ -189,7 +218,7 @@
         <div class="dashboard-container">
             <div class="page-header">
                 <h1>Active & Historical Sessions.</h1>
-                <p>Real-time accounting telemetry extracted directly from FreeRADIUS `radacct` telemetry.</p>
+                <p>Real-time accounting telemetry extracted directly from FreeRADIUS <code>radacct</code>.</p>
             </div>
 
             <!-- KPIs -->
@@ -213,6 +242,7 @@
                 <div class="toolbar">
                     <div class="filter-tabs">
                         <button class="filter-btn active" data-filter="active">Active Sessions</button>
+                        <button class="filter-btn" data-filter="fup">FUP Throttled</button>
                         <button class="filter-btn" data-filter="all">All Telemetry</button>
                     </div>
                     <div class="search-container" style="max-width: 250px; padding: 8px 12px; display: flex;">
@@ -232,9 +262,7 @@
                                 <th style="text-align: right;">Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="sessions-tbody">
-                            <!-- JS Injects Here -->
-                        </tbody>
+                        <tbody id="sessions-tbody"></tbody>
                     </table>
                 </div>
             </div>
@@ -243,5 +271,6 @@
 
     <div class="toast-container" id="toastContainer"></div>
     <script src="sessions.js"></script>
+    <script src="license-badge.js"></script>
 </body>
 </html>
